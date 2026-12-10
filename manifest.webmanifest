@@ -1,1 +1,1 @@
-{"name":"W2 Remote","short_name":"W2 Remote","start_url":"./","display":"standalone","background_color":"#f5f7fb","theme_color":"#f5f7fb","description":"Bluetooth remote for YESOUL W2 Pro walking pad"}
+{"name":"W2 Remote","short_name":"W2 Remote","start_url":"./","scope":"./","display":"standalone","background_color":"#F2F3F7","theme_color":"#F2F3F7","description":"Bluetooth remote for the YESOUL W2 Pro walking pad","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

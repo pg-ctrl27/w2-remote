@@ -1,126 +1,859 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.webmanifest"><title>W2 Remote</title>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F3F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="W2 Remote">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<title>W2 Remote</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--blue:#2463eb;--green:#138a55;--red:#d9364f;--soft:#edf2fa;--shadow:0 8px 28px #24334d0d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(78px + env(safe-area-inset-bottom));max-width:620px;margin-inline:auto}button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:not-allowed}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-weight:800;font-size:21px;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.pill{font-size:12px;padding:7px 10px;border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--muted)}.pill.on{color:var(--green);background:#e9f8f0;border-color:#c9efd9}.connect{width:100%;padding:15px;border-radius:15px;background:var(--blue);color:white;font-weight:750;box-shadow:var(--shadow);margin-bottom:12px}.notice{font-size:12px;color:var(--muted);line-height:1.45;margin:0 3px 14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e9eef6;padding:5px;border-radius:14px;margin:8px 0 14px}.tab{padding:10px;border-radius:10px;background:transparent;color:var(--muted);font-weight:650;font-size:13px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #20305012}.view{display:none}.view.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:750}.speedbox{text-align:center;padding:22px 12px}.speed{font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-4px;font-variant-numeric:tabular-nums;margin:9px 0}.unit{font-size:17px;letter-spacing:0;color:var(--muted);font-weight:650}.speedrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.bigbtn{padding:15px;border-radius:14px;background:var(--soft);font-size:24px;font-weight:750;color:var(--ink)}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.preset{padding:14px 4px;background:#f0f4fa;border:1px solid var(--line);border-radius:12px;font-weight:750;color:#25334b}.preset small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.start,.stop{padding:18px;border-radius:15px;color:white;font-weight:800;font-size:17px}.start{background:var(--green)}.stop{background:var(--red)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:23px;margin-top:5px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.incrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.incbtn{padding:15px;border-radius:13px;background:var(--soft);font-weight:700}.mutedbox{background:#fff8e8;border:1px solid #f3dfae;color:#76561a;padding:12px;border-radius:13px;font-size:12px;line-height:1.5}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.smallbtn{background:#edf2fa;padding:9px 12px;border-radius:10px;color:#34425a;font-size:12px;font-weight:700}.log{font:11px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;color:#506079;background:#f7f9fc;border-radius:12px;padding:12px}.historyitem{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}.bottom button{background:var(--red);color:white;border-radius:13px;padding:13px 28px;font-weight:800;width:min(100%,580px)}.dangerhint{font-size:11px;color:var(--muted);text-align:center;margin:10px 0}.incdisplay{text-align:center;padding:6px 0 2px}.incdisplay strong{font-size:52px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}.inclevels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.preset.active{background:var(--blue);color:#fff;border-color:var(--blue)}.preset.active small{color:#dbe6ff}.pill.warn{color:#8a5a00;background:#fff4dc;border-color:#f3dfae}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
-</style></head><body>
-<header class="top"><div><div class="brand">W2 <span style="color:var(--blue)">Remote</span></div><div class="sub" id="deviceName">YESOUL W2 Pro · Bluetooth controller · <b>build v7</b></div></div><div class="pill" id="status">Not connected</div></header>
-<button class="connect" id="connectBtn">Connect to treadmill</button><p class="notice">Keep the belt clear while connecting. The treadmill can only be connected to one controller at a time; close nRF Connect and the YESOUL app first.</p>
-<nav class="tabs"><button class="tab active" data-view="remote">Remote</button><button class="tab" data-view="dashboard">Dashboard</button><button class="tab" data-view="history">History</button></nav>
-<section class="view active" id="remote">
- <div class="card speedbox"><div class="eyebrow">Current speed</div><div class="speed" id="speed">— <span class="unit">MPH</span></div><div class="speedrow"><button class="bigbtn" id="slower">− Slower</button><button class="bigbtn" id="faster">+ Faster</button></div></div>
- <div class="card"><div class="sectionhead"><div class="eyebrow">Quick speeds · MPH</div><span class="sub">Tap to set</span></div><div class="presets" id="presets"></div></div>
- <div class="card"><div class="sectionhead"><div class="eyebrow">Incline</div><span class="pill" id="inclineStatus">Connect to check</span></div><div class="incdisplay"><strong id="incline">—</strong> <span class="unit">%</span><div class="sub" id="inclineTarget">Treadmill-reported incline</div></div><div class="inclevels" id="inclineLevels"></div><div class="incrow"><button class="incbtn" disabled id="inclineDown">↓ Lower</button><button class="incbtn" disabled id="inclineUp">↑ Raise</button></div><div class="mutedbox" style="margin-top:12px" id="inclineHelp">Connect to the treadmill to check whether it accepts incline commands.</div><div class="btnrow"><button class="smallbtn" id="inclineTest" hidden>Test standard incline command</button></div></div>
- <div class="card"><div class="actions"><button class="start" id="startBtn" disabled>▶ START</button><button class="stop" id="stopBtn" disabled>■ STOP</button></div><div class="dangerhint">STOP sends a stop command immediately. Keep the emergency stop key/safety mechanism accessible.</div></div>
+:root{
+  --bg:#F2F3F7;--surface:#FFFFFF;--surface-2:#F5F6F9;--ink:#0E1525;--ink-2:#3A4457;--muted:#6B7486;--line:#E4E7EE;
+  --accent:#2D6BFF;--accent-ink:#FFFFFF;--accent-soft:#EBF1FF;
+  --go:#14A44D;--go-soft:#E7F6EC;--stop:#E5304F;--stop-soft:#FDEBEE;--warn:#A35F00;--warn-soft:#FFF4E0;
+  --radius:24px;--shadow:0 1px 2px rgba(14,21,37,.04),0 10px 30px rgba(14,21,37,.06);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#0A0C11;--surface:#151821;--surface-2:#1D212C;--ink:#F2F4F8;--ink-2:#C9D0DC;--muted:#8A93A5;--line:#272C38;
+  --accent:#4F86FF;--accent-soft:#18233D;--go:#22C55E;--go-soft:#10281A;--stop:#F2475F;--stop-soft:#381820;--warn:#F2A53A;--warn-soft:#30230F;
+  --shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:disabled{opacity:.38;cursor:default}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) 16px calc(100px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 16px}
+.title{font-size:30px;font-weight:750;letter-spacing:-.8px;line-height:1.1}
+.subtitle{font-size:13px;color:var(--muted);margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#9AA3B5;flex:none}
+.chip[data-s=ready] .dot{background:var(--go);box-shadow:0 0 0 3px var(--go-soft)}
+.chip[data-s=busy] .dot{background:#F2A53A;animation:pulse 1.1s ease-in-out infinite}
+.chip[data-s=error] .dot{background:var(--stop)}
+@keyframes pulse{50%{opacity:.3}}
+
+.card{background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+[data-theme=dark] .card{border:1px solid var(--line)}
+.label{font-size:13px;font-weight:650;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--go-soft);color:var(--go)}.badge.warn{background:var(--warn-soft);color:var(--warn)}.badge.accent{background:var(--accent-soft);color:var(--accent)}.badge.bad{background:var(--stop-soft);color:var(--stop)}
+.note{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.link{color:var(--accent);font-weight:650;font-size:14px}
+
+/* Connect */
+.hero{text-align:center;padding:34px 22px 24px}
+.hero-art{width:132px;height:96px;margin:0 auto;color:var(--accent)}
+.hero h2{font-size:23px;margin:18px 0 6px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:15px;margin:0 auto 22px;max-width:320px}
+.msg{font-size:14px;line-height:1.45;border-radius:14px;padding:12px 14px;margin:0 0 16px;text-align:left}
+.msg.err{background:var(--stop-soft);color:var(--stop)}
+.msg.info{background:var(--accent-soft);color:var(--accent)}
+.checks{list-style:none;margin:20px 0 0;padding:0;text-align:left;font-size:14px;color:var(--ink-2)}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.checks .ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Speed */
+.speed{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;margin:10px 0 2px}
+.round{width:76px;height:76px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;transition:transform .08s}
+.round svg{width:30px;height:30px}
+.round:active:not(:disabled){transform:scale(.94);background:var(--accent-soft);color:var(--accent)}
+.speedval{text-align:center}
+.speedval .big{font-size:88px;font-weight:750;letter-spacing:-4px;line-height:1}
+.speedval .unit{font-size:13px;font-weight:700;color:var(--muted);margin-top:8px;letter-spacing:1.2px;text-transform:uppercase}
+.target{text-align:center;font-size:14px;color:var(--muted);min-height:20px;margin-top:10px}
+.target b{color:var(--accent);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.stat{text-align:center}.stat b{display:block;font-size:21px;font-weight:700}.stat span{font-size:12px;color:var(--muted)}
+.stat+.stat{border-left:1px solid var(--line)}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.pill{height:54px;border-radius:15px;background:var(--surface-2);border:1px solid var(--line);font-weight:700;font-size:18px;transition:transform .08s}
+.pill small{font-size:11px;color:var(--muted);font-weight:650;margin-left:2px}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.pill.on small{color:rgba(255,255,255,.75)}
+.pill:active:not(:disabled){transform:scale(.96)}
+
+.primary{width:100%;height:66px;border-radius:22px;font-size:19px;font-weight:750;color:#fff;background:var(--go);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(20,164,77,.28);transition:transform .08s}
+.primary:active:not(:disabled){transform:scale(.985)}
+.primary.stop{background:var(--stop);box-shadow:0 8px 22px rgba(229,48,79,.28)}
+.primary.blue{background:var(--accent);box-shadow:0 8px 22px rgba(45,107,255,.25)}
+.primary svg{width:22px;height:22px}
+.secondary{width:100%;height:50px;border-radius:15px;background:var(--surface-2);border:1px solid var(--line);font-weight:650;font-size:15px}
+.secondary.danger{color:var(--stop)}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin:12px 6px 0;line-height:1.45}
+
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--stop-soft);color:var(--stop);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.45}
+.banner b{display:block;font-size:15px}
+.banner button{margin-left:auto;font-weight:700;font-size:13px;color:inherit;flex:none}
+
+/* Lists (settings, history) */
+.group-title{font-size:13px;font-weight:650;color:var(--muted);margin:22px 6px 8px;text-transform:uppercase;letter-spacing:.6px}
+.list{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+[data-theme=dark] .list{border:1px solid var(--line)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:54px;width:100%;text-align:left}
+.item+.item{border-top:1px solid var(--line)}
+.item .k{font-weight:550}.item .v{color:var(--muted);font-size:15px;text-align:right}
+.item .sub{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.chev{color:var(--muted);font-size:20px;line-height:1}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:2px}
+.seg button{padding:7px 12px;border-radius:9px;font-size:14px;font-weight:650;color:var(--muted);min-width:52px}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(14,21,37,.12)}
+[data-theme=dark] .seg button.on{background:#2B3140}
+.switch{position:relative;width:51px;height:31px;border-radius:999px;background:#D5D9E2;transition:background .2s;flex:none}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.switch.on{background:var(--go)}.switch.on:after{transform:translateX(20px)}
+[data-theme=dark] .switch{background:#3A4050}
+.presetedit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 16px}
+.presetedit input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:center;font-size:17px;font-weight:650}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin:26px 10px 6px;line-height:1.6}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.summary div{background:var(--surface);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+[data-theme=dark] .summary div{border:1px solid var(--line)}
+.summary b{display:block;font-size:22px;font-weight:750;margin-top:2px}
+.summary span{font-size:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:15px}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:6px 0 calc(4px + env(safe-area-inset-bottom))}
+.tabbar .in{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;margin:0 auto}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650;color:var(--muted);padding:6px 0}
+.tab svg{width:25px;height:25px}
+.tab.on{color:var(--accent)}
+.floatstop{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:528px;margin:0 auto}
+
+/* Sheets, dialogs, toast */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:var(--bg)}
+.sheet .bar h3{margin:0;font-size:17px}
+.sheet .bar button{color:var(--accent);font-weight:650;min-width:60px;text-align:right}
+.sheet .body{max-width:560px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom))}
+.log{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;color:var(--ink-2);background:var(--surface-2);border-radius:14px;padding:12px;margin:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:550}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(8,12,20,.45);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .18s}
+.scrim.open{opacity:1;pointer-events:auto}
+.dialog{background:var(--surface);border-radius:22px;width:min(380px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:scale(.96);transition:transform .18s}
+.scrim.open .dialog{transform:none}
+.dialog h4{margin:0 0 8px;font-size:19px;letter-spacing:-.2px}
+.dialog p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5;white-space:pre-line}
+.dialog .btnrow button{height:50px;border-radius:14px;font-weight:700}
+.dialog .ok{background:var(--accent);color:#fff}.dialog .ok.go{background:var(--go)}.dialog .ok.bad{background:var(--stop)}
+.dialog .no{background:var(--surface-2)}
+.count{font-size:96px;font-weight:800;text-align:center;letter-spacing:-3px;line-height:1.1;color:var(--go);margin:6px 0}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:#121826;color:#fff;font-size:14px;font-weight:550;padding:12px 16px;border-radius:14px;max-width:min(92vw,440px);box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="title" id="pageTitle">Remote</div>
+      <div class="subtitle" id="pageSub">YESOUL W2 Pro</div>
+    </div>
+    <div class="chip" id="chip" data-s="idle"><span class="dot"></span><span id="chipText">Not connected</span></div>
+  </header>
+
+  <!-- REMOTE -->
+  <main id="view-remote">
+    <div class="banner" id="lostBanner" hidden>
+      <div><b>Connection lost</b>If the belt is still moving, stop it with the treadmill's safety key or power switch.</div>
+      <button id="lostDismiss">Dismiss</button>
+    </div>
+
+    <section class="card hero" id="connectCard">
+      <svg class="hero-art" viewBox="0 0 132 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 70h96a10 10 0 0 1 10 10v0a6 6 0 0 1-6 6H18a8 8 0 0 1-8-8v0a8 8 0 0 1 4-8Z"/>
+        <path d="M24 70V54" opacity=".35"/><path d="M104 70V40l12-22"/><path d="M110 18h12"/>
+        <path d="M40 36a18 18 0 0 1 24 0" opacity=".45"/><path d="M32 27a30 30 0 0 1 40 0" opacity=".25"/><circle cx="52" cy="46" r="4" fill="currentColor" stroke="none"/>
+      </svg>
+      <h2 id="heroTitle">Connect your treadmill</h2>
+      <p id="heroText">Control speed from your phone over Bluetooth. No account or subscription needed.</p>
+      <div class="msg err" id="heroErr" hidden></div>
+      <button class="primary blue" id="connectBtn"><span id="connectLabel">Connect</span></button>
+      <ul class="checks" id="checks">
+        <li><span class="ic">1</span><span>Turn the treadmill on and keep the belt clear.</span></li>
+        <li><span class="ic">2</span><span>Close the YESOUL app and any Bluetooth scanner apps so they release the treadmill.</span></li>
+        <li><span class="ic">3</span><span>Tap Connect and choose <b>YS_W2PRO</b> from the list.</span></li>
+      </ul>
+    </section>
+
+    <div id="controls" hidden>
+      <section class="card">
+        <div class="row"><span class="label">Speed</span><span class="badge" id="runBadge">Stopped</span></div>
+        <div class="speed">
+          <button class="round" id="slower" aria-label="Slower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <div class="speedval"><div class="big num" id="speedBig">0.0</div><div class="unit" id="speedUnit">mph</div></div>
+          <button class="round" id="faster" aria-label="Faster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="target" id="targetLine"></div>
+        <div class="stats">
+          <div class="stat"><b class="num" id="statTime">0:00</b><span>Time</span></div>
+          <div class="stat"><b class="num" id="statDist">0.00</b><span id="statDistUnit">Miles</span></div>
+          <div class="stat"><b class="num" id="statCal">—</b><span>Calories</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row"><span class="label">Quick speeds</span><span class="label" id="presetUnit">mph</span></div>
+        <div class="grid4" id="presets"></div>
+      </section>
+
+      <section class="card" id="inclineCard">
+        <div class="row"><span class="label">Incline</span><span class="badge" id="incBadge">Checking</span></div>
+        <div id="incControls" hidden>
+          <div class="grid4" id="incLevels"></div>
+          <p class="note">The W2 Pro doesn't report its incline, so this shows the last level it accepted.</p>
+        </div>
+        <div id="incUnavailable">
+          <p class="note" id="incText" style="margin-top:10px"></p>
+          <button class="link" id="incLabLink" style="margin-top:10px">Incline details</button>
+        </div>
+      </section>
+
+      <button class="primary" id="mainBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span id="mainLabel">Start</span></button>
+      <p class="hint">Start always counts down from 3. Stop is sent immediately. Keep the treadmill's safety key attached — this app doesn't replace it.</p>
+    </div>
+  </main>
+
+  <!-- HISTORY -->
+  <main id="view-history" hidden>
+    <div class="summary" id="histSummary"></div>
+    <div class="group-title">Workouts</div>
+    <div class="list" id="histList"></div>
+    <div style="margin-top:14px"><button class="secondary danger" id="histClear">Clear history</button></div>
+    <p class="note" style="text-align:center">Saved only on this phone, in this browser.</p>
+  </main>
+
+  <!-- SETTINGS -->
+  <main id="view-settings" hidden>
+    <div class="group-title" style="margin-top:4px">Display</div>
+    <div class="list">
+      <div class="item"><span class="k">Units</span><div class="seg" data-set="unit"><button data-v="mph">MPH</button><button data-v="kmh">KM/H</button></div></div>
+      <div class="item"><span class="k">Appearance</span><div class="seg" data-set="theme"><button data-v="system">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+      <div class="item"><span class="k">Keep screen awake<span class="sub">While connected</span></span><button class="switch" data-toggle="keepAwake" aria-label="Keep screen awake"></button></div>
+    </div>
+
+    <div class="group-title">Controls</div>
+    <div class="list">
+      <div class="item"><span class="k">Speed step<span class="sub">For the − and + buttons</span></span><div class="seg" data-set="step"><button data-v="0.1">0.1</button><button data-v="0.2">0.2</button><button data-v="0.5">0.5</button></div></div>
+      <div class="item" style="padding-bottom:0"><span class="k">Quick speeds<span class="sub" id="presetEditUnit">In mph</span></span><button class="link" id="presetReset">Reset</button></div>
+      <div class="presetedit" id="presetEdit"></div>
+    </div>
+
+    <div class="group-title">Treadmill</div>
+    <div class="list">
+      <div class="item"><span class="k">Device</span><span class="v" id="setDevice">None</span></div>
+      <div class="item"><span class="k">Reconnect automatically<span class="sub">If the connection drops</span></span><button class="switch" data-toggle="autoReconnect" aria-label="Reconnect automatically"></button></div>
+      <button class="item" id="openIncline"><span class="k">Incline</span><span class="v"><span id="setIncline">Not tested</span> <span class="chev">›</span></span></button>
+      <button class="item" id="openDiag"><span class="k">Bluetooth diagnostics</span><span class="chev">›</span></button>
+      <button class="item" id="disconnectBtn" hidden><span class="k" style="color:var(--stop)">Disconnect</span></button>
+    </div>
+
+    <div class="group-title">Reset</div>
+    <div class="list">
+      <button class="item" id="forgetBtn"><span class="k">Forget treadmill<span class="sub">Clears saved connection method and incline result</span></span></button>
+      <button class="item" id="resetBtn"><span class="k" style="color:var(--stop)">Reset all settings</span></button>
+    </div>
+    <p class="foot">W2 Remote · Version 2.0 (build 8)<br>Independent app, not affiliated with YESOUL.<br>Always keep the treadmill's safety key attached.</p>
+  </main>
+</div>
+
+<button class="primary stop floatstop" id="floatStop" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop belt</button>
+
+<nav class="tabbar"><div class="in">
+  <button class="tab on" data-tab="remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg>Remote</button>
+  <button class="tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</button>
+  <button class="tab" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+</div></nav>
+
+<!-- Incline sheet -->
+<section class="sheet" id="sheet-incline" aria-label="Incline">
+  <div class="bar"><span style="min-width:60px"></span><h3>Incline</h3><button data-close>Done</button></div>
+  <div class="body">
+    <div class="card">
+      <div class="row"><span class="label">Status</span><span class="badge" id="labBadge">Not tested</span></div>
+      <p class="note" id="labText"></p>
+    </div>
+    <div class="card">
+      <div class="label">Test the standard incline command</div>
+      <p class="note">Sends one request to raise the deck to 3% using the standard fitness-machine command. The belt must be moving; hold the handrail or stand on the side rails. If the treadmill accepts, the deck rises. If not, it replies with a reason and nothing moves.</p>
+      <button class="secondary" id="labTest" style="margin-top:14px">Run test</button>
+    </div>
+    <div class="card">
+      <div class="label">Why it may not work yet</div>
+      <p class="note">Your W2 Pro answered the standard incline command with "Operation failed". It understands the command but expects something different, most likely YESOUL's own format. That format isn't published.</p>
+      <p class="note">The reliable way to learn it is to record the YESOUL app's Bluetooth traffic while it changes the incline: Android's built-in Bluetooth log, or Apple's free PacketLogger on a Mac. The recording shows the exact command, so this app can send the same bytes. Commands aren't guessed, because a wrong one could move the deck unexpectedly.</p>
+    </div>
+  </div>
 </section>
-<section class="view" id="dashboard"><div class="card"><div class="sectionhead"><div class="eyebrow">Live workout</div><span class="pill" id="runState">Idle</span></div><div class="stats"><div class="stat"><span>Elapsed time</span><strong id="time">00:00</strong></div><div class="stat"><span>Distance</span><strong id="distance">0.00 mi</strong></div><div class="stat"><span>Steps</span><strong id="steps">—</strong></div><div class="stat"><span>Calories</span><strong id="calories">—</strong></div></div><p class="notice" style="margin:12px 0 0">Steps and calories display treadmill-reported values when the W2 Pro provides them. Otherwise they remain unavailable rather than showing invented measurements.</p></div><div class="card"><div class="eyebrow">Connection diagnostics</div><p class="notice" id="diagText">Connect to inspect Bluetooth services and supported data.</p><button class="smallbtn" id="refreshDiag">Refresh diagnostics</button><pre class="log" id="log">Waiting for connection…</pre></div><div class="card"><div class="eyebrow">Incline protocol listener</div><p class="notice">Read-only. Listens to the treadmill's own (non-standard) Bluetooth channels and records every change. Press Start, then change incline with the treadmill's remote or console and note when you pressed it. Nothing is written to the treadmill.</p><div class="btnrow"><button class="smallbtn" id="vendorListen">Start listening</button><button class="smallbtn" id="vendorCopy">Copy log</button></div><pre class="log" id="vendorLog" style="margin-top:10px">Not listening.</pre></div></section>
-<section class="view" id="history"><div class="card"><div class="sectionhead"><div class="eyebrow">Workout history</div><button class="smallbtn" id="clearHistory">Clear</button></div><div id="historyList" class="notice">No saved workouts yet.</div></div><div class="card"><div class="eyebrow">About measurements</div><p class="notice">Speed, time, distance, steps and calories are shown only when reported by the treadmill or derived from available session data. No account or cloud storage is used; history stays in this browser.</p></div></section>
-<div class="bottom"><button id="quickStop" disabled>EMERGENCY STOP</button></div>
-<script>const $=id=>document.getElementById(id), SERVICE=0x1826, CP=0x2AD9, TD=0x2ACD, SR=0x2AD4, MS=0x2ADA;
-// Yesoul W2 family uses a non-standard FTMS speed scale documented by the working W2 remote.
-const SPEED_RES=0.006, MPH_PER_KMH=0.621371, PRESETS=[1.0,1.5,2.0,2.5,3.0,3.5,0.5,3.8];
-let device=null,server=null,cp=null,dataChar=null,rangeChar=null,machineChar=null,connected=false,running=false,targetKmh=1.0/MPH_PER_KMH,minKmh=.3,maxKmh=6.0,stepKmh=.1,sessionStart=0,elapsed=0,distanceMi=0,steps=null,kcal=null,sessionTimer=null,lastDataAt=0,lastStage="idle",logs=[];
-// Incline. Units are FTMS tenths of a percent (30 = 3.0%). FTMS opcode 0x03 = Set Target Inclination (sint16).
-const INC_LEVELS_DEFAULT=[0,30,70,100];let reportedKmh=0,lastIncCode=null,inclineMode='unknown',incMin=0,incMax=100,incStep=10,hasIncRange=false,incTarget=null,incCurrent=null,machineFeat=null,targetFeat=null,pending=null,svcRef=null,vendorOn=false,vlogs=[],vlast={};
-function errText(e){const n=e&&e.name?e.name+': ':'';const m=e&&e.message?e.message:String(e);return n+m+(e&&e.code!==undefined?' (code '+e.code+')':'')}
-function hex(v){return Array.from({length:v.byteLength},(_,i)=>v.getUint8(i).toString(16).padStart(2,'0')).join(' ')}
-function waitResponse(op,ms=3000){return new Promise(res=>{const t=setTimeout(()=>{if(pending&&pending.op===op)pending=null;res(null)},ms);pending={op,resolve:r=>{clearTimeout(t);res(r)}}})}
-const RESULT={1:'Success',2:'Not supported',3:'Invalid parameter',4:'Operation failed',5:'Control not permitted'};
-function incLevels(){if(!hasIncRange)return INC_LEVELS_DEFAULT;const out=[];const st=Math.max(incStep,10);for(let x=incMin;x<=incMax&&out.length<12;x+=st)out.push(x);if(out[out.length-1]!==incMax)out.push(incMax);return out}
-function pct(t){return (t/10).toFixed(t%10?1:0)}
-function renderIncline(){const lv=incLevels(),on=connected&&inclineMode==='ftms';$('inclineLevels').innerHTML=lv.map(t=>`<button class="preset${incTarget===t?' active':''}" data-inc="${t}" ${on?'':'disabled'}>${pct(t)}<small>%</small></button>`).join('');document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>setIncline(Number(b.dataset.inc)));$('inclineUp').disabled=!on;$('inclineDown').disabled=!on;$('inclineTest').hidden=!(connected&&(inclineMode==='untested'||inclineMode==='unsupported'));$('inclineTest').textContent=inclineMode==='unsupported'?'Test again (belt moving)':'Test standard incline command';$('inclineTarget').textContent=incTarget==null?(incCurrent==null?'Treadmill has not reported incline':'Treadmill-reported incline'):'Target '+pct(incTarget)+'%';const st=$('inclineStatus'),help=$('inclineHelp');st.classList.remove('on','warn');
- if(!connected){st.textContent='Connect to check';help.textContent='Connect to the treadmill to check whether it accepts incline commands.'}
- else if(inclineMode==='ftms'){st.textContent='Available';st.classList.add('on');help.textContent='Incline commands are acknowledged by the treadmill. Keep clear of the deck while it moves. The physical controls still work.'}
- else if(inclineMode==='untested'){st.textContent='Not tested';st.classList.add('warn');help.textContent='This treadmill does not advertise standard incline control, but other apps control YESOUL W2 incline this way while the belt is moving. Start the belt at a slow speed, then tap Test to send one standard incline request (3%).'}
- else if(inclineMode==='unsupported'){st.textContent='Rejected';help.textContent='Last reply: '+(lastIncCode==null?'none':(RESULT[lastIncCode]||'code')+' ('+lastIncCode+')')+'. If the belt was stopped, start it at a slow speed and tap Test again. If it is rejected while moving, use the treadmill remote for incline and send the Dashboard log.'}
- else{st.textContent='Checking…';help.textContent='Reading treadmill capabilities…'}}
-function setInclineMode(m){inclineMode=m;log('Incline mode: '+m);renderIncline()}
-async function requestControl(){const w=waitResponse(0x00);if(!await write([0x00],'Request Control')){pending=null;return 'write-failed'}const r=await w;log('Request Control reply: '+(r==null?'none (timeout)':RESULT[r]||r));return r}
-async function sendInclineCmd(t){await requestControl();const n=t&0xFFFF;const w=waitResponse(0x03);if(!await write([0x03,n&255,n>>8&255],'Set incline '+pct(t)+'%')){pending=null;return 'write-failed'}let r=await w;lastIncCode=r;log('Incline response: '+(r==null?'none (timeout)':(RESULT[r]||'code')+' ('+r+')'));if(r===5){log('Retrying incline once after Request Control');await requestControl();const w2=waitResponse(0x03);if(await write([0x03,n&255,n>>8&255],'Set incline '+pct(t)+'% (retry)')){r=await w2;lastIncCode=r;log('Incline retry response: '+(r==null?'none':(RESULT[r]||'code')+' ('+r+')'))}else pending=null}return r}
-async function setIncline(t){if(!connected||inclineMode!=='ftms')return;t=Math.max(incMin,Math.min(incMax,t));const r=await sendInclineCmd(t);if(r===1){incTarget=t;renderIncline()}else if(r===2){setInclineMode('unsupported');alert('The treadmill says incline control is not supported.')}else if(r!=='write-failed'){alert('Incline command not accepted: '+(r==null?'no response from treadmill':RESULT[r]||('code '+r)))}}
-function stepIncline(dir){const lv=incLevels();const cur=incTarget??incCurrent??lv[0];const next=dir>0?lv.find(x=>x>cur):[...lv].reverse().find(x=>x<cur);if(next!==undefined)setIncline(next)}
-async function testIncline(){if(!connected)return;if(!(running||reportedKmh>0)){alert('Start the belt first (tap START, or a slow preset such as 0.5 or 1.0 MPH), then test incline. Many treadmills ignore incline changes while the belt is stopped.');return}if(!confirm('Send one standard incline request (3%) while the belt is moving?\n\nHold the handrail or stand on the side rails. If the treadmill accepts it, the deck rises. If not, it replies with a reason and nothing moves.'))return;$('inclineTest').disabled=true;const r=await sendInclineCmd(30);$('inclineTest').disabled=false;
- if(r===1){if(confirm('The treadmill accepted the command. Did the deck actually rise?\n\nOK = yes, it moved. Cancel = no movement.')){incTarget=30;localStorage.setItem('w2_incline_ok',device&&device.name||'yes');setInclineMode('ftms')}else{log('Incline acknowledged but no movement reported by user');setInclineMode('unsupported')}}
- else if(r===2||r===3||r===4||r===5){setInclineMode('unsupported');alert('Treadmill reply: '+RESULT[r]+' (code '+r+').')}
- else{alert('No usable reply: '+(r==null?'the treadmill did not answer within 3 s':r==='write-failed'?'the command could not be sent':RESULT[r]||r)+'. Incline stays off.')}}
-async function readCapabilities(svc){svcRef=svc;try{const f=await (await svc.getCharacteristic(0x2ACC)).readValue();machineFeat=f.getUint32(0,true);targetFeat=f.byteLength>=8?f.getUint32(4,true):0;log('Features: machine 0x'+machineFeat.toString(16)+', target 0x'+targetFeat.toString(16)+' ('+hex(f)+')')}catch(e){log('Feature read failed: '+errText(e))}
- try{const r=await (await svc.getCharacteristic(0x2AD5)).readValue();incMin=r.getInt16(0,true);incMax=r.getInt16(2,true);incStep=r.getUint16(4,true);hasIncRange=incMax>incMin;log('Incline range: '+pct(incMin)+'–'+pct(incMax)+'% step '+pct(incStep))}catch(e){log('Incline range (2AD5) not available: '+errText(e))}
- const remembered=localStorage.getItem('w2_incline_ok');if(targetFeat!=null&&(targetFeat&2))setInclineMode('ftms');else if(remembered&&device&&remembered===(device.name||'yes'))setInclineMode('ftms');else setInclineMode('untested')}
-function vlog(s){vlogs.unshift(new Date().toLocaleTimeString()+'  '+s);vlogs=vlogs.slice(0,300);$('vendorLog').textContent=vlogs.join('\n')}
-async function listenVendor(){if(!connected||!server){alert('Connect to the treadmill first.');return}if(vendorOn)return;vendorOn=true;$('vendorListen').disabled=true;$('vendorListen').textContent='Listening…';vlog('Listening started (read-only). Change incline on the treadmill now.');
- const plan=[[0xFFF0,[0xFFF1,0xFFF5],[0xFFF3,0xFFF4]],[0xFF00,[0xFF01],[]],[0xFAB0,[],[0xFAB3]]];
- for(const [sid,reads,notes] of plan){let s;try{s=await server.getPrimaryService(sid)}catch(e){vlog('Service '+sid.toString(16)+' unavailable: '+errText(e));continue}
-  for(const c of reads){try{const v=await (await s.getCharacteristic(c)).readValue();vlog('read '+c.toString(16)+': '+hex(v))}catch(e){vlog('read '+c.toString(16)+' failed: '+errText(e))}}
-  for(const c of notes){try{const ch=await s.getCharacteristic(c);ch.addEventListener('characteristicvaluechanged',e=>{const h=hex(e.target.value);if(vlast[c]!==h){vlast[c]=h;vlog(c.toString(16)+' ← '+h)}});await ch.startNotifications();vlog('Subscribed '+c.toString(16))}catch(e){vlog('Subscribe '+c.toString(16)+' failed: '+errText(e))}}}
- $('vendorListen').textContent='Listening'}
-function log(s){logs.unshift(new Date().toLocaleTimeString()+"  "+s);logs=logs.slice(0,70);$('log').textContent=logs.join('\n')}
-function setStatus(s,on=false){$('status').textContent=s;$('status').classList.toggle('on',on)}
-function mph(kmh){return kmh*MPH_PER_KMH} function ble(kmh){return Math.round(kmh/SPEED_RES)}
-function updateSpeed(kmh){if(Number.isFinite(kmh))$('speed').innerHTML=mph(kmh).toFixed(1)+' <span class="unit">MPH</span>'}
-function updateStats(){const sec=elapsed+(running&&sessionStart?Math.floor((Date.now()-sessionStart)/1000):0);$('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('distance').textContent=distanceMi.toFixed(2)+' mi';$('steps').textContent=steps==null?'—':steps.toLocaleString();$('calories').textContent=kcal==null?'—':Math.round(kcal)+' kcal';$('runState').textContent=running?'Walking':'Idle'}
-function setRunning(v){if(v&&!running)sessionStart=Date.now();if(!v&&running){elapsed+=Math.floor((Date.now()-sessionStart)/1000);sessionStart=0;saveSession()}running=v;updateStats()}
-function renderPresets(){ $('presets').innerHTML=PRESETS.map(n=>`<button class="preset" data-speed="${n}">${n.toFixed(1)}<small>MPH</small></button>`).join('');document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>setPreset(Number(b.dataset.speed)))) }
-// Bluefy rejected the original picker request instantly with a bare "2". Each mode is a different, valid request format.
-function u16(n){return '0000'+n.toString(16).padStart(4,'0')+'-0000-1000-8000-00805f9b34fb'}
-const OPT=[u16(0x1826),u16(0xFFF0),u16(0xFAB0),u16(0xFF00),u16(0x180A)];
-const PICKER_MODES=[
- {name:'name filter (YS)',opts:()=>({filters:[{namePrefix:'YS'}],optionalServices:OPT})},
- {name:'fitness-machine service filter',opts:()=>({filters:[{services:[u16(0x1826)]}],optionalServices:OPT})},
- {name:'show all devices',opts:()=>({acceptAllDevices:true,optionalServices:OPT})},
- {name:'show all devices, no extra services',opts:()=>({acceptAllDevices:true,optionalServices:[u16(0x1826)]})}];
-let pickerMode=Math.min(Number(localStorage.getItem('w2_picker_mode')||0),PICKER_MODES.length-1);
-function describeErr(e){let d='type='+typeof e;try{d+=', ctor='+(e&&e.constructor&&e.constructor.name)}catch(_){}try{d+=', json='+JSON.stringify(e)}catch(_){}try{if(e&&typeof e==='object')d+=', keys='+Object.getOwnPropertyNames(e).join('|')}catch(_){}return d}
-function pickerLabel(){return pickerMode?'Connect (mode '+(pickerMode+1)+' of '+PICKER_MODES.length+': '+PICKER_MODES[pickerMode].name+')':'Connect to treadmill'}
-async function connect(){
- if(!navigator.bluetooth){alert('This browser does not support Web Bluetooth. On iPhone use Bluefy.');return}
- $('connectBtn').disabled=true;device=null;server=null;cp=null;dataChar=null;rangeChar=null;connected=false;setStatus('Opening picker…');
- let stage='device picker';lastStage=stage;
- try{
-  const mode=PICKER_MODES[pickerMode];log('Opening device picker, mode '+(pickerMode+1)+' of '+PICKER_MODES.length+': '+mode.name);
-  try{if(navigator.bluetooth.getAvailability){log('Bluetooth availability: '+await navigator.bluetooth.getAvailability())}}catch(e){log('getAvailability failed: '+errText(e))}
-  const t0=Date.now();
-  try{device=await navigator.bluetooth.requestDevice(mode.opts())}catch(e){log('Picker rejected after '+(Date.now()-t0)+' ms; '+describeErr(e));throw e}
-  localStorage.setItem('w2_picker_mode',String(pickerMode));log('Picker returned a device after '+(Date.now()-t0)+' ms');
-  if(!device){throw new Error('Bluefy closed the picker without returning a selected device')}
-  log('Selected BLE device: '+(device.name||'(unnamed)'));
-  stage='GATT connection';lastStage=stage;setStatus('Connecting…');
-  device.addEventListener('gattserverdisconnected',disconnected);
-  if(!device.gatt){throw new Error('The selected device does not expose a GATT server')}
-  server=await device.gatt.connect();
-  stage='FTMS service discovery';lastStage=stage;log('Connected to GATT; looking for FTMS service 1826');
-  $('deviceName').textContent=device.name||'YESOUL treadmill';
-  const svc=await server.getPrimaryService(SERVICE);
-  stage='FTMS characteristic setup';lastStage=stage;
-  cp=await svc.getCharacteristic(CP);await cp.startNotifications();cp.addEventListener('characteristicvaluechanged',onControlResponse);
-  dataChar=await svc.getCharacteristic(TD);await dataChar.startNotifications();dataChar.addEventListener('characteristicvaluechanged',onData);
-  stage='capability check';lastStage=stage;await readCapabilities(svc);
-  try{rangeChar=await svc.getCharacteristic(SR);const r=await rangeChar.readValue();minKmh=r.getUint16(0,true)*SPEED_RES;maxKmh=r.getUint16(2,true)*SPEED_RES;stepKmh=Math.max(.1,r.getUint16(4,true)*SPEED_RES);log(`Speed range reported: ${mph(minKmh).toFixed(1)}–${mph(maxKmh).toFixed(1)} mph`)}catch(e){log('Speed range unavailable; using conservative W2 range 0.2–3.7 mph')}
-  try{machineChar=await svc.getCharacteristic(MS);await machineChar.startNotifications();machineChar.addEventListener('characteristicvaluechanged',e=>{const x=e.target.value.getUint8(0);if(x===4)setRunning(true);if(x===2||x===3)setRunning(false);log('Machine status 0x'+x.toString(16))})}catch(e){log('Machine status characteristic unavailable')}
-  connected=true;setStatus('Connected',true);$('connectBtn').textContent='Connected · '+(device.name||'YESOUL');$('connectBtn').disabled=true;['startBtn','stopBtn','quickStop','slower','faster'].forEach(id=>$(id).disabled=false);renderIncline();$('diagText').textContent='FTMS service connected. Control Point and Treadmill Data notifications are active.';log('Connected to '+device.name);
-  stage='FTMS control request';lastStage=stage;log('Requesting FTMS control (0x00)');await write([0x00],'Request Control');updateStats();
- }catch(e){
-  const name=e&&e.name?e.name:'';const message=e&&e.message?e.message:String(e);const code=e&&e.code!==undefined?' (code '+e.code+')':'';
-  const detail=(name?name+': ':'')+message+code;
-  if(stage==='device picker'&&!device){const failed=pickerMode;log('Picker mode '+(failed+1)+' failed: '+detail+'; GATT was not attempted.');const cancelled=name==='NotFoundError'&&/cancel/i.test(message);if(!cancelled&&pickerMode<PICKER_MODES.length-1){pickerMode++;localStorage.setItem('w2_picker_mode',String(pickerMode))}setStatus('Picker failed');$('diagText').textContent='Picker mode '+(failed+1)+' ('+PICKER_MODES[failed].name+') failed: '+detail+'. Next tap will use mode '+(pickerMode+1)+': '+PICKER_MODES[pickerMode].name+'.';$('connectBtn').textContent=pickerLabel();if(failed===PICKER_MODES.length-1&&!cancelled){alert('All '+PICKER_MODES.length+' picker modes failed in Bluefy. Check iPhone Settings → Bluefy → Bluetooth is ON and Bluetooth is enabled, then send the Dashboard log.')}}
-  else{log('Failure during '+stage+': '+detail);setStatus(stage==='GATT connection'?'GATT connection failed':'Connection setup failed');$('diagText').textContent='Failure at '+stage+': '+detail;$('connectBtn').disabled=false;alert('W2 connection failed during '+stage+': '+detail+'\n\nOpen Dashboard → Connection diagnostics and send the log.');}
-  if(server&&server.connected){try{server.disconnect()}catch(_){}}
-  server=null;cp=null;dataChar=null;rangeChar=null;connected=false;lastStage=stage;
-  if(stage==='device picker'||!device){$('connectBtn').disabled=false}
- }
-}async function write(bytes,label){if(!cp||!connected){alert('Connect to the treadmill first.');return false}try{log('→ '+bytes.map(x=>x.toString(16).padStart(2,'0')).join(' ')+' · '+label);await cp.writeValue(new Uint8Array(bytes));return true}catch(e){log('Write failed: '+e.message);alert('Bluetooth command failed: '+e.message);return false}}
-function onControlResponse(e){const v=e.target.value,b=Array.from({length:v.byteLength},(_,i)=>v.getUint8(i));log('← '+b.map(x=>x.toString(16).padStart(2,'0')).join(' '));if(b[0]===0x80){log('Command 0x'+(b[1]??0).toString(16)+' response: '+(RESULT[b[2]]||b[2]));if(pending&&pending.op===b[1]){const p=pending;pending=null;p.resolve(b[2])}}}
-async function setSpeed(kmh){targetKmh=Math.max(minKmh,Math.min(maxKmh,kmh));updateSpeed(targetKmh);const n=ble(targetKmh),lo=n&255,hi=n>>8&255;return write([0x02,lo,hi],`Set speed ${mph(targetKmh).toFixed(1)} mph`)}
-async function setPreset(mphValue){const k=mphValue/MPH_PER_KMH;if(!running){await write([0x07],'Start');setRunning(true);await new Promise(r=>setTimeout(r,1000))}await setSpeed(k);await new Promise(r=>setTimeout(r,450));await setSpeed(k)}
-$('startBtn').onclick=async()=>{if(!connected)return;await write([0x07],'Start');setRunning(true);await new Promise(r=>setTimeout(r,900));await setSpeed(targetKmh)};
-async function stop(){if(!connected)return;await write([0x08,0x01],'Stop');setRunning(false)}$('stopBtn').onclick=stop;$('quickStop').onclick=stop;
-$('slower').onclick=()=>setSpeed(targetKmh-stepKmh);$('faster').onclick=()=>setSpeed(targetKmh+stepKmh);
-function onData(e){const v=e.target.value;if(v.byteLength<4)return;lastDataAt=Date.now();const flags=v.getUint16(0,true);let o=2;const has=(bit)=>!!(flags&(1<<bit));if(!has(0)){const raw=v.getUint16(o,true);reportedKmh=raw*SPEED_RES;updateSpeed(reportedKmh);targetKmh=reportedKmh;o+=2}if(has(1))o+=2;if(has(2)&&o+3<=v.byteLength){const d=v.getUint8(o)|(v.getUint8(o+1)<<8)|(v.getUint8(o+2)<<16);distanceMi=d/1609.344; o+=3}if(has(3)&&o+4<=v.byteLength){incCurrent=v.getInt16(o,true);$('incline').textContent=(incCurrent/10).toFixed(1);o+=4}if(has(4))o+=4;if(has(5))o+=1;if(has(6))o+=1;if(has(7)&&o+5<=v.byteLength){kcal=v.getUint16(o,true);o+=5}if(has(8))o+=1;if(has(9))o+=1;if(has(10)&&o+2<=v.byteLength){elapsed=v.getUint16(o,true);o+=2}if(has(13)&&o+3<=v.byteLength){steps=v.getUint16(o,true);o+=3}$('runState').textContent=running?'Walking':'Connected';updateStats()}
-function disconnected(){connected=false;running=false;cp=null;dataChar=null;server=null;setStatus('Disconnected');$('connectBtn').disabled=false;$('connectBtn').textContent='Reconnect to treadmill';['startBtn','stopBtn','quickStop','slower','faster'].forEach(id=>$(id).disabled=true);pending=null;vendorOn=false;vlast={};$('vendorListen').disabled=false;$('vendorListen').textContent='Start listening';renderIncline();log('Bluetooth disconnected')}
-function saveSession(){if(elapsed<20&&distanceMi<.01)return;const arr=JSON.parse(localStorage.getItem('w2_sessions')||'[]');arr.unshift({date:new Date().toISOString(),seconds:elapsed,distance:distanceMi,steps,calories:kcal});localStorage.setItem('w2_sessions',JSON.stringify(arr.slice(0,50)));renderHistory()}
-function renderHistory(){const a=JSON.parse(localStorage.getItem('w2_sessions')||'[]');$('historyList').innerHTML=a.length?a.map(x=>`<div class="historyitem"><b>${new Date(x.date).toLocaleString()}</b><br>${Math.floor(x.seconds/60)} min · ${x.distance.toFixed(2)} mi · ${x.steps==null?'steps n/a':x.steps+' steps'} · ${x.calories==null?'calories n/a':Math.round(x.calories)+' kcal'}</div>`).join(''):'No saved workouts yet.'}
-$('clearHistory').onclick=()=>{if(confirm('Clear all saved workout history?')){localStorage.removeItem('w2_sessions');renderHistory()}};$('connectBtn').onclick=connect;$('connectBtn').textContent=pickerLabel();$('inclineUp').onclick=()=>stepIncline(1);$('inclineDown').onclick=()=>stepIncline(-1);$('inclineTest').onclick=testIncline;$('vendorListen').onclick=listenVendor;$('vendorCopy').onclick=()=>{const t=$('vendorLog').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Copied.'),()=>prompt('Copy this log:',t))};$('refreshDiag').onclick=()=>log(`connected=${connected}; treadmillData=${!!dataChar}; controlPoint=${!!cp}; selected=${device?.name||'none'}; lastStage=${lastStage}; inclineMode=${inclineMode}; pickerMode=${pickerMode+1}; ua=${navigator.userAgent}; targetFeatures=${targetFeat==null?'unread':'0x'+targetFeat.toString(16)}; lastData=${lastDataAt?new Date(lastDataAt).toLocaleTimeString():'none'}`);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view))});renderPresets();renderIncline();renderHistory();updateStats();setInterval(updateStats,1000);
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));</script></body></html>
 
+<!-- Diagnostics sheet -->
+<section class="sheet" id="sheet-diag" aria-label="Diagnostics">
+  <div class="bar"><span style="min-width:60px"></span><h3>Diagnostics</h3><button data-close>Done</button></div>
+  <div class="body">
+    <div class="card"><dl class="kv" id="diagKv"></dl>
+      <div class="btnrow"><button class="secondary" id="diagCopy">Copy report</button><button class="secondary" id="diagClear">Clear log</button></div>
+    </div>
+    <div class="card"><div class="label" style="margin-bottom:10px">Event log</div><pre class="log" id="log">No events yet.</pre></div>
+    <div class="card">
+      <div class="row"><span class="label">YESOUL channel monitor</span><span class="badge" id="vendorBadge">Off</span></div>
+      <p class="note">Read-only: listens to the treadmill's private Bluetooth channels and records every change. Nothing is sent. Useful when working out the incline format.</p>
+      <div class="btnrow"><button class="secondary" id="vendorStart">Start monitor</button><button class="secondary" id="vendorCopy">Copy</button></div>
+      <pre class="log" id="vendorLog" style="margin-top:12px">Not running.</pre>
+    </div>
+  </div>
+</section>
 
+<div class="scrim" id="scrim"><div class="dialog" role="dialog" aria-modal="true"><h4 id="dlgTitle"></h4><div id="dlgCount" class="count num" hidden></div><p id="dlgBody"></p><div class="btnrow" id="dlgBtns"><button class="no" id="dlgNo">Cancel</button><button class="ok" id="dlgOk">OK</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 
+<script>
+'use strict';
+/* ---------- Constants ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const u16 = n => '0000' + n.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb';
+const FTMS = 0x1826, CP = 0x2AD9, DATA = 0x2ACD, STATUS = 0x2ADA, FEATURE = 0x2ACC, SPEED_RANGE = 0x2AD4, INC_RANGE = 0x2AD5;
+// The YESOUL W2 encodes FTMS speed in non-standard units of 0.006 km/h (standard FTMS uses 0.01).
+const SPEED_RES = 0.006, KM_PER_MI = 1.609344;
+const RESULT = {1: 'Success', 2: 'Not supported', 3: 'Invalid value', 4: 'Operation failed', 5: 'Control not permitted'};
+const DEFAULT_PRESETS_MPH = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 3.8];
+const INC_LEVELS = [0, 30, 70, 100]; // tenths of a percent; W2 Pro levels per its manual
+const OPTIONAL = [u16(0x1826), u16(0xFFF0), u16(0xFAB0), u16(0xFF00), u16(0x180A)];
+// Bluefy rejected some valid request formats instantly, so each failed tap tries the next one.
+const PICKER_MODES = [
+  {name: 'name filter', opts: () => ({filters: [{namePrefix: 'YS'}], optionalServices: OPTIONAL})},
+  {name: 'fitness-machine filter', opts: () => ({filters: [{services: [u16(0x1826)]}], optionalServices: OPTIONAL})},
+  {name: 'all devices', opts: () => ({acceptAllDevices: true, optionalServices: OPTIONAL})},
+  {name: 'all devices, minimal', opts: () => ({acceptAllDevices: true, optionalServices: [u16(0x1826)]})}
+];
 
+/* ---------- Settings ---------- */
+const DEFAULTS = {unit: 'mph', theme: 'system', step: 0.1, presets: DEFAULT_PRESETS_MPH.slice(), keepAwake: true, autoReconnect: true};
+let settings = load('w2_settings', {});
+settings = Object.assign({}, DEFAULTS, settings);
+function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function saveSettings() { save('w2_settings', settings); }
+
+/* ---------- State ---------- */
+const S = {
+  conn: 'idle', connMsg: '', device: null, server: null, cp: null, cpReady: false, userDisconnect: false, reconnecting: false,
+  running: false, starting: false, graceUntil: 0, reportedKmh: null, targetKmh: 1.0 * KM_PER_MI, minKmh: 0.5, maxKmh: 6.1, zeroCount: 0,
+  session: null, lastSession: null, lastDataAt: 0, lastCp: '—', lastError: '—', availability: '—', stage: '—',
+  feature: null, speedRangeText: '—', pickerMode: Math.min(Number(localStorage.getItem('w2_picker_mode') || 0), PICKER_MODES.length - 1),
+  inc: {mode: 'unknown', target: null, lastCode: load('w2_incline_result', {}).code ?? null}
+};
+const wired = new WeakSet();
+let logs = [], vlogs = [], vendorOn = false, vlast = {}, wakeLock = null;
+
+/* ---------- Helpers ---------- */
+const isReady = () => S.conn === 'ready';
+const toDisp = kmh => settings.unit === 'mph' ? kmh / KM_PER_MI : kmh;
+const fromDisp = v => settings.unit === 'mph' ? v * KM_PER_MI : v;
+const r1 = v => Math.round(v * 10) / 10;
+const unitLabel = () => settings.unit === 'mph' ? 'mph' : 'km/h';
+const hex = a => Array.from(a instanceof DataView ? {length: a.byteLength} : a, (x, i) => (a instanceof DataView ? a.getUint8(i) : x).toString(16).padStart(2, '0')).join(' ');
+const pct = t => (t / 10).toFixed(t % 10 ? 1 : 0);
+function errText(e) {
+  if (e == null) return 'unknown error';
+  if (typeof e !== 'object') return 'Bluefy error ' + String(e);
+  return (e.name ? e.name + ': ' : '') + (e.message || String(e)) + (e.code !== undefined ? ' (code ' + e.code + ')' : '');
+}
+function rawErr(e) { let d = 'type=' + typeof e; try { d += ', json=' + JSON.stringify(e); } catch (_) {} return d; }
+function reason(r) { return r == null ? 'no reply from the treadmill' : (RESULT[r] || 'code ' + r); }
+function log(s) { logs.unshift(new Date().toLocaleTimeString() + '  ' + s); logs = logs.slice(0, 200); if ($('#sheet-diag').classList.contains('open')) renderDiag(); }
+function fmtTime(sec) { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function fmtDist(m) { return settings.unit === 'mph' ? (m / 1609.344).toFixed(2) : (m / 1000).toFixed(2); }
+
+let toastTimer;
+function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
+
+function dialog({title, body = '', ok = 'OK', cancel = 'Cancel', tone = ''}) {
+  return new Promise(res => {
+    $('#dlgTitle').textContent = title; $('#dlgBody').textContent = body; $('#dlgCount').hidden = true;
+    $('#dlgOk').textContent = ok; $('#dlgOk').className = 'ok ' + tone; $('#dlgOk').hidden = false;
+    $('#dlgNo').textContent = cancel; $('#dlgNo').hidden = cancel === null;
+    $('#dlgBtns').style.gridTemplateColumns = cancel === null ? '1fr' : '1fr 1fr';
+    const done = v => { $('#scrim').classList.remove('open'); $('#dlgOk').onclick = $('#dlgNo').onclick = null; res(v); };
+    $('#dlgOk').onclick = () => done(true); $('#dlgNo').onclick = () => done(false);
+    $('#scrim').classList.add('open');
+  });
+}
+function countdown(seconds, title, body) {
+  return new Promise(res => {
+    let n = seconds, cancelled = false;
+    $('#dlgTitle').textContent = title; $('#dlgBody').textContent = body;
+    $('#dlgCount').hidden = false; $('#dlgCount').textContent = n;
+    $('#dlgOk').hidden = true; $('#dlgNo').hidden = false; $('#dlgNo').textContent = 'Cancel'; $('#dlgBtns').style.gridTemplateColumns = '1fr';
+    $('#dlgNo').onclick = () => { cancelled = true; $('#scrim').classList.remove('open'); res(false); };
+    $('#scrim').classList.add('open');
+    const tick = () => { if (cancelled) return; n--; if (n <= 0) { $('#scrim').classList.remove('open'); $('#dlgNo').onclick = null; res(true); } else { $('#dlgCount').textContent = n; setTimeout(tick, 1000); } };
+    setTimeout(tick, 1000);
+  });
+}
+
+/* ---------- Control point (serialized, waits for the treadmill's reply) ---------- */
+const waiters = {};
+let queue = Promise.resolve();
+function waitReply(op, ms = 3000) {
+  return new Promise(res => { const t = setTimeout(() => { delete waiters[op]; res(null); }, ms); waiters[op] = r => { clearTimeout(t); delete waiters[op]; res(r); }; });
+}
+function command(bytes, label) {
+  const run = async () => {
+    if (!S.cp || !S.cpReady) throw new Error('Not connected');
+    const reply = waitReply(bytes[0]);
+    log('→ ' + hex(bytes) + '  ' + label);
+    try { await S.cp.writeValue(new Uint8Array(bytes)); }
+    catch (e) { delete waiters[bytes[0]]; S.lastError = label + ': ' + errText(e); log('Write failed: ' + errText(e)); throw e; }
+    const r = await reply;
+    S.lastCp = label + ' → ' + reason(r);
+    return r;
+  };
+  const p = queue.then(run, run); queue = p.catch(() => {}); return p;
+}
+function onCpReply(e) {
+  const v = e.target.value; log('← ' + hex(v));
+  if (v.byteLength >= 3 && v.getUint8(0) === 0x80) { const op = v.getUint8(1), r = v.getUint8(2); log('Reply to 0x' + op.toString(16).padStart(2, '0') + ': ' + reason(r)); if (waiters[op]) waiters[op](r); }
+}
+
+/* ---------- Connection ---------- */
+function setConn(state, msg = '') { S.conn = state; S.connMsg = msg; render(); }
+async function connect() {
+  if (!navigator.bluetooth) {
+    setConn('error', 'This browser can’t use Bluetooth. On iPhone, open this page in the Bluefy app. On a computer or Android, use Chrome.');
+    return;
+  }
+  if (['picking', 'connecting', 'setup'].includes(S.conn)) return;
+  S.userDisconnect = false; $('#lostBanner').hidden = true;
+  const mode = PICKER_MODES[S.pickerMode];
+  setConn('picking');
+  log('Opening device list (way ' + (S.pickerMode + 1) + ' of ' + PICKER_MODES.length + ': ' + mode.name + ')');
+  try { if (navigator.bluetooth.getAvailability) S.availability = String(await navigator.bluetooth.getAvailability()); } catch (e) { S.availability = 'error: ' + errText(e); }
+  const t0 = Date.now(); let device;
+  try { device = await navigator.bluetooth.requestDevice(mode.opts()); }
+  catch (e) {
+    const ms = Date.now() - t0, cancelled = e && e.name === 'NotFoundError' && /cancel/i.test(e.message || '');
+    log('Device list closed after ' + ms + ' ms: ' + errText(e) + ' [' + rawErr(e) + ']');
+    if (cancelled) { setConn('idle'); return; }
+    S.lastError = 'Device list: ' + errText(e);
+    if (S.pickerMode < PICKER_MODES.length - 1) { S.pickerMode++; localStorage.setItem('w2_picker_mode', S.pickerMode); setConn('error', 'The device list couldn’t open (' + errText(e) + '). Tap Connect again to try another way.'); }
+    else setConn('error', 'The device list couldn’t open (' + errText(e) + '). Check iPhone Settings → Privacy & Security → Bluetooth → Bluefy is on, then try again.');
+    return;
+  }
+  localStorage.setItem('w2_picker_mode', S.pickerMode);
+  S.device = device; log('Selected ' + (device.name || 'unnamed device'));
+  if (!wired.has(device)) { device.addEventListener('gattserverdisconnected', onDisconnected); wired.add(device); }
+  await setupGatt();
+}
+
+async function setupGatt() {
+  let stage = 'connecting';
+  try {
+    setConn(S.reconnecting ? 'reconnecting' : 'connecting');
+    S.server = await S.device.gatt.connect();
+    stage = 'finding the fitness-machine service'; setConn(S.reconnecting ? 'reconnecting' : 'setup');
+    const svc = await S.server.getPrimaryService(FTMS);
+    stage = 'control point';
+    S.cp = await svc.getCharacteristic(CP);
+    if (!wired.has(S.cp)) { S.cp.addEventListener('characteristicvaluechanged', onCpReply); wired.add(S.cp); }
+    await S.cp.startNotifications();
+    stage = 'treadmill data';
+    const data = await svc.getCharacteristic(DATA);
+    if (!wired.has(data)) { data.addEventListener('characteristicvaluechanged', onData); wired.add(data); }
+    await data.startNotifications();
+    stage = 'capabilities'; await readCapabilities(svc);
+    try {
+      const st = await svc.getCharacteristic(STATUS);
+      if (!wired.has(st)) { st.addEventListener('characteristicvaluechanged', onStatus); wired.add(st); }
+      await st.startNotifications();
+    } catch (e) { log('Machine status unavailable: ' + errText(e)); }
+    S.cpReady = true; stage = 'requesting control';
+    const r = await command([0x00], 'Request control');
+    if (r !== 1) log('Request control: ' + reason(r) + ' (continuing)');
+    S.stage = 'ready'; S.reconnecting = false;
+    log('Ready: ' + (S.device.name || 'treadmill'));
+    setConn('ready'); keepAwake();
+  } catch (e) {
+    S.stage = stage; S.lastError = 'While ' + stage + ': ' + errText(e); S.cpReady = false;
+    log('Setup failed while ' + stage + ': ' + errText(e));
+    try { if (S.server && S.server.connected) S.server.disconnect(); } catch (_) {}
+    if (S.reconnecting) throw e;
+    setConn('error', 'Couldn’t finish connecting (' + stage + '): ' + errText(e) + '. Make sure no other app is connected, then try again.');
+  }
+}
+
+async function readCapabilities(svc) {
+  try {
+    const f = await (await svc.getCharacteristic(FEATURE)).readValue();
+    S.feature = {machine: f.getUint32(0, true), target: f.byteLength >= 8 ? f.getUint32(4, true) : 0};
+    log('Features: machine 0x' + S.feature.machine.toString(16) + ', target 0x' + S.feature.target.toString(16));
+  } catch (e) { log('Feature read failed: ' + errText(e)); }
+  try {
+    const r = await (await svc.getCharacteristic(SPEED_RANGE)).readValue();
+    const mn = r.getUint16(0, true) * SPEED_RES, mx = r.getUint16(2, true) * SPEED_RES;
+    if (mx > mn && mx < 30) { S.minKmh = mn; S.maxKmh = mx; }
+    S.speedRangeText = r1(toDisp(S.minKmh)) + '–' + r1(toDisp(S.maxKmh)) + ' ' + unitLabel();
+    log('Speed range: ' + S.speedRangeText);
+  } catch (e) { log('Speed range unavailable, using ' + r1(toDisp(S.minKmh)) + '–' + r1(toDisp(S.maxKmh)) + ' ' + unitLabel()); }
+  const remembered = localStorage.getItem('w2_incline_ok');
+  if (S.feature && (S.feature.target & 2)) S.inc.mode = 'ftms';
+  else if (remembered) S.inc.mode = 'ftms';
+  else if (S.inc.lastCode != null && S.inc.lastCode !== 1) S.inc.mode = 'rejected';
+  else S.inc.mode = 'untested';
+  S.targetKmh = clampKmh(S.targetKmh);
+}
+
+function disconnect() {
+  S.userDisconnect = true;
+  try { if (S.device && S.device.gatt.connected) S.device.gatt.disconnect(); } catch (_) {}
+  onDisconnected();
+}
+async function onDisconnected() {
+  const wasRunning = S.running;
+  S.cpReady = false; S.cp = null; S.server = null; vendorOn = false;
+  Object.keys(waiters).forEach(k => waiters[k](null));
+  releaseWake();
+  if (S.running) setRunning(false);
+  if (S.reconnecting) return; // a reconnect loop is already handling this
+  if (S.userDisconnect && S.conn === 'idle') return;
+  log('Disconnected' + (S.userDisconnect ? ' (by you)' : ''));
+  if (S.userDisconnect) { setConn('idle'); return; }
+  if (wasRunning) $('#lostBanner').hidden = false;
+  if (settings.autoReconnect && S.device && !S.reconnecting) {
+    S.reconnecting = true;
+    for (const wait of [1000, 3000, 6000]) {
+      setConn('reconnecting'); await sleep(wait);
+      if (S.userDisconnect) break;
+      try { await setupGatt(); return; } catch (_) { log('Reconnect attempt failed'); }
+    }
+    S.reconnecting = false;
+  }
+  setConn('error', 'The treadmill disconnected. Tap Connect to reconnect.');
+}
+
+/* ---------- Treadmill data ---------- */
+function onData(e) {
+  const v = e.target.value; if (v.byteLength < 4) return;
+  S.lastDataAt = Date.now();
+  const flags = v.getUint16(0, true), has = b => (flags & (1 << b)) !== 0; let o = 2;
+  const sess = S.session || (S.session = newSession());
+  if (!has(0)) { S.reportedKmh = v.getUint16(o, true) * SPEED_RES; o += 2; }
+  if (has(1)) o += 2;
+  if (has(2) && o + 3 <= v.byteLength) { sess.distM = v.getUint8(o) | v.getUint8(o + 1) << 8 | v.getUint8(o + 2) << 16; o += 3; }
+  if (has(3) && o + 4 <= v.byteLength) { o += 4; }
+  if (has(4)) o += 4; if (has(5)) o += 1; if (has(6)) o += 1;
+  if (has(7) && o + 5 <= v.byteLength) { sess.kcal = v.getUint16(o, true); o += 5; }
+  if (has(8)) o += 1; if (has(9)) o += 1;
+  if (has(10) && o + 2 <= v.byteLength) { sess.devElapsed = v.getUint16(o, true); o += 2; }
+  // Infer running from reported belt speed.
+  if (S.reportedKmh > 0.05) { S.zeroCount = 0; if (!S.running && !S.starting) setRunning(true); }
+  else if (S.running && !S.starting && Date.now() > S.graceUntil && ++S.zeroCount >= 3) setRunning(false);
+  render();
+}
+function onStatus(e) {
+  const op = e.target.value.getUint8(0); log('Machine status 0x' + op.toString(16));
+  if (op === 0x04) setRunning(true);
+  if (op === 0x02 || op === 0x03) setRunning(false);
+}
+function newSession() { return {startedAt: 0, elapsed: 0, devElapsed: null, distM: 0, kcal: null}; }
+function sessionSeconds(s) { if (!s) return 0; if (s.devElapsed != null) return s.devElapsed; return s.elapsed + (s.startedAt ? (Date.now() - s.startedAt) / 1000 : 0); }
+function setRunning(on) {
+  if (on === S.running) return;
+  S.running = on;
+  if (on) { if (!S.session) S.session = newSession(); S.session.startedAt = Date.now(); S.zeroCount = 0; }
+  else if (S.session) { S.session.elapsed += S.session.startedAt ? (Date.now() - S.session.startedAt) / 1000 : 0; S.session.startedAt = 0; saveSession(S.session); S.lastSession = S.session; S.session = null; }
+  render();
+}
+
+/* ---------- Speed, start, stop ---------- */
+function clampKmh(k) { return Math.max(S.minKmh, Math.min(S.maxKmh, k)); }
+let speedTimer = null;
+function setTarget(kmh, sendNow) {
+  S.targetKmh = clampKmh(fromDisp(r1(toDisp(clampKmh(kmh)))));
+  render();
+  clearTimeout(speedTimer);
+  if (S.running) speedTimer = setTimeout(sendSpeed, sendNow ? 0 : 350);
+}
+async function sendSpeed() {
+  if (!isReady() || !S.running) return;
+  const n = Math.round(S.targetKmh / SPEED_RES);
+  try { const r = await command([0x02, n & 255, n >> 8 & 255], 'Set speed ' + r1(toDisp(S.targetKmh)) + ' ' + unitLabel()); if (r !== 1 && r != null) toast('Speed not accepted: ' + reason(r)); }
+  catch (e) { toast('Couldn’t send speed: ' + errText(e)); }
+}
+async function start() {
+  if (!isReady() || S.running || S.starting) return;
+  S.starting = true; render();
+  const go = await countdown(3, 'Starting', 'Belt starts at ' + r1(toDisp(S.targetKmh)).toFixed(1) + ' ' + unitLabel() + '. Stand on the side rails.');
+  if (!go) { S.starting = false; render(); return; }
+  try {
+    await command([0x00], 'Request control');
+    const r = await command([0x07], 'Start');
+    if (r != null && r !== 1) { toast('Treadmill didn’t start: ' + reason(r)); return; }
+    S.graceUntil = Date.now() + 10000; // the W2 runs its own start countdown at 0 speed
+    setRunning(true);
+    await sleep(1000);
+    await sendSpeed();
+  } catch (e) { toast('Couldn’t start: ' + errText(e)); }
+  finally { S.starting = false; render(); }
+}
+// Stop bypasses the queue so it is never stuck behind another command.
+async function stop() {
+  clearTimeout(speedTimer);
+  if (!S.cp || !S.cpReady) { toast('Not connected. Use the treadmill’s safety key.'); return; }
+  const reply = waitReply(0x08); log('→ 08 01  Stop');
+  let sent = false;
+  for (let i = 0; i < 6 && !sent; i++) { try { await S.cp.writeValue(new Uint8Array([0x08, 0x01])); sent = true; } catch (e) { S.lastError = 'Stop: ' + errText(e); await sleep(150); } }
+  if (!sent) { toast('Stop couldn’t be sent. Use the treadmill’s safety key.', 6000); return; }
+  setRunning(false);
+  const r = await reply; S.lastCp = 'Stop → ' + reason(r);
+  if (r != null && r !== 1) toast('Stop not confirmed (' + reason(r) + '). Use the safety key if the belt is moving.', 6000);
+}
+
+/* ---------- Incline ---------- */
+async function setIncline(t) {
+  if (!isReady() || S.inc.mode !== 'ftms') return;
+  let r = await command([0x03, t & 255, t >> 8 & 255], 'Set incline ' + pct(t) + '%').catch(e => (toast(errText(e)), 'err'));
+  if (r === 5) { try { await command([0x00], 'Request control'); r = await command([0x03, t & 255, t >> 8 & 255], 'Set incline ' + pct(t) + '% (retry)'); } catch (e) { toast(errText(e)); r = 'err'; } }
+  if (r === 1) S.inc.target = t;
+  else if (r !== 'err') toast('Incline not accepted: ' + reason(r));
+  render();
+}
+async function testIncline() {
+  if (!isReady()) { toast('Connect to the treadmill first.'); return; }
+  if (!(S.running || S.reportedKmh > 0.05)) { await dialog({title: 'Start the belt first', body: 'Start the belt at a slow speed, such as 0.5 or 1.0 mph, then run the test. Treadmills usually ignore incline changes while stopped.', cancel: null}); return; }
+  if (!await dialog({title: 'Test incline?', body: 'Sends one request to raise the deck to 3%.\nHold the handrail or stand on the side rails.', ok: 'Send test'})) return;
+  $('#labTest').disabled = true;
+  try {
+    await command([0x00], 'Request control');
+    const r = await command([0x03, 30, 0], 'Set incline 3% (test)');
+    S.inc.lastCode = r; save('w2_incline_result', {code: r, at: Date.now()});
+    if (r === 1) {
+      if (await dialog({title: 'Accepted', body: 'Did the deck actually rise?', ok: 'Yes, it moved', cancel: 'No'})) { localStorage.setItem('w2_incline_ok', '1'); S.inc.mode = 'ftms'; S.inc.target = 30; toast('Incline control is on.'); }
+      else { S.inc.mode = 'rejected'; S.inc.lastCode = 'nomove'; save('w2_incline_result', {code: 'nomove', at: Date.now()}); }
+    } else { S.inc.mode = 'rejected'; await dialog({title: 'Not accepted', body: 'The treadmill replied: ' + reason(r) + (r != null ? ' (code ' + r + ').' : '.'), cancel: null}); }
+  } catch (e) { toast('Test failed: ' + errText(e)); }
+  finally { $('#labTest').disabled = false; render(); }
+}
+function inclineCopy() {
+  const m = S.inc.mode, c = S.inc.lastCode;
+  if (m === 'ftms') return {badge: 'Available', tone: 'ok', text: 'Incline control is on.'};
+  if (m === 'rejected') return {badge: 'Not available', tone: 'warn', text: c === 'nomove' ? 'The treadmill accepted the command but the deck didn’t move.' : 'Your W2 Pro rejected the standard incline command (' + reason(c) + '). It needs YESOUL’s own command, which isn’t decoded yet.'};
+  if (m === 'untested') return {badge: 'Not tested', tone: 'accent', text: 'This treadmill doesn’t advertise incline control. You can test the standard command with the belt moving.'};
+  return {badge: 'Checking', tone: '', text: ''};
+}
+
+/* ---------- YESOUL channel monitor (read-only) ---------- */
+function vlog(s) { vlogs.unshift(new Date().toLocaleTimeString() + '  ' + s); vlogs = vlogs.slice(0, 400); $('#vendorLog').textContent = vlogs.join('\n'); }
+async function startVendor() {
+  if (!isReady() || !S.server) { toast('Connect to the treadmill first.'); return; }
+  if (vendorOn) return; vendorOn = true; render(); vlog('Monitor started (read-only).');
+  const plan = [[0xFFF0, [0xFFF1, 0xFFF5], [0xFFF3, 0xFFF4]], [0xFF00, [0xFF01], []], [0xFAB0, [], [0xFAB3]]];
+  for (const [sid, reads, notes] of plan) {
+    let s; try { s = await S.server.getPrimaryService(sid); } catch (e) { vlog('Service ' + sid.toString(16) + ' unavailable: ' + errText(e)); continue; }
+    for (const c of reads) { try { vlog('read ' + c.toString(16) + ': ' + hex(await (await s.getCharacteristic(c)).readValue())); } catch (e) { vlog('read ' + c.toString(16) + ' failed: ' + errText(e)); } }
+    for (const c of notes) {
+      try {
+        const ch = await s.getCharacteristic(c);
+        if (!wired.has(ch)) { ch.addEventListener('characteristicvaluechanged', ev => { const h = hex(ev.target.value); if (vlast[c] !== h) { vlast[c] = h; vlog(c.toString(16) + ' ← ' + h); } }); wired.add(ch); }
+        await ch.startNotifications(); vlog('Listening on ' + c.toString(16));
+      } catch (e) { vlog('Listen ' + c.toString(16) + ' failed: ' + errText(e)); }
+    }
+  }
+}
+
+/* ---------- Wake lock ---------- */
+async function keepAwake() { if (!settings.keepAwake || !('wakeLock' in navigator) || wakeLock) return; try { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } catch (_) {} }
+function releaseWake() { try { wakeLock && wakeLock.release(); } catch (_) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isReady()) keepAwake(); });
+
+/* ---------- History ---------- */
+function saveSession(s) {
+  const sec = sessionSeconds(s); if (sec < 30 && s.distM < 20) return;
+  const arr = load('w2_sessions', []); arr.unshift({date: new Date().toISOString(), seconds: Math.round(sec), distM: s.distM, kcal: s.kcal});
+  save('w2_sessions', arr.slice(0, 100)); renderHistory();
+}
+function renderHistory() {
+  const a = load('w2_sessions', []).map(x => x.distM == null && x.distance != null ? Object.assign({}, x, {distM: x.distance * 1609.344, kcal: x.calories}) : x);
+  const tot = a.reduce((t, x) => ({s: t.s + (x.seconds || 0), d: t.d + (x.distM || 0)}), {s: 0, d: 0});
+  $('#histSummary').innerHTML = `<div><span>Workouts</span><b class="num">${a.length}</b></div><div><span>Total time</span><b class="num">${fmtTime(tot.s)}</b></div><div><span>${settings.unit === 'mph' ? 'Miles' : 'Kilometres'}</span><b class="num">${fmtDist(tot.d)}</b></div>`;
+  $('#histList').innerHTML = a.length ? a.map(x => {
+    const d = new Date(x.date);
+    return `<div class="item"><span class="k">${d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'})}<span class="sub">${d.toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'})}</span></span><span class="v num">${fmtTime(x.seconds)} · ${fmtDist(x.distM || 0)} ${settings.unit === 'mph' ? 'mi' : 'km'}${x.kcal != null ? ' · ' + Math.round(x.kcal) + ' kcal' : ''}</span></div>`;
+  }).join('') : '<div class="empty">Your walks will appear here.</div>';
+  $('#histClear').hidden = !a.length;
+}
+
+/* ---------- Rendering ---------- */
+function applyTheme() {
+  const dark = settings.theme === 'dark' || (settings.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0A0C11' : '#F2F3F7';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+function render() {
+  const busy = ['picking', 'connecting', 'setup', 'reconnecting'].includes(S.conn);
+  const chipText = {idle: 'Not connected', picking: 'Choosing…', connecting: 'Connecting…', setup: 'Setting up…', reconnecting: 'Reconnecting…', ready: 'Connected', error: 'Not connected'}[S.conn];
+  $('#chip').dataset.s = S.conn === 'ready' ? 'ready' : busy ? 'busy' : S.conn === 'error' ? 'error' : 'idle';
+  $('#chipText').textContent = chipText;
+  $('#pageSub').textContent = S.device && S.device.name ? S.device.name : 'YESOUL W2 Pro';
+
+  // Connect card
+  $('#connectCard').hidden = isReady(); $('#controls').hidden = !isReady();
+  $('#heroTitle').textContent = S.conn === 'reconnecting' ? 'Reconnecting…' : 'Connect your treadmill';
+  $('#heroErr').hidden = S.conn !== 'error' || !S.connMsg; $('#heroErr').textContent = S.connMsg;
+  $('#connectBtn').disabled = busy;
+  $('#connectLabel').innerHTML = busy ? '<span class="spinner"></span>&nbsp; ' + chipText : (S.pickerMode ? 'Connect (way ' + (S.pickerMode + 1) + ' of ' + PICKER_MODES.length + ')' : 'Connect');
+  $('#checks').hidden = busy;
+
+  // Speed
+  const shown = S.reportedKmh != null ? S.reportedKmh : 0;
+  $('#speedBig').textContent = toDisp(shown).toFixed(1);
+  $('#speedUnit').textContent = unitLabel();
+  const tgt = r1(toDisp(S.targetKmh)).toFixed(1);
+  $('#targetLine').innerHTML = S.starting ? 'Starting…' : S.running ? (Math.abs(toDisp(shown) - toDisp(S.targetKmh)) >= 0.1 ? 'Changing to <b>' + tgt + '</b>' : '&nbsp;') : 'Starts at <b>' + tgt + ' ' + unitLabel() + '</b>';
+  $('#runBadge').textContent = S.running ? 'Moving' : 'Stopped'; $('#runBadge').className = 'badge' + (S.running ? ' ok' : '');
+  const sess = S.session && (S.running || sessionSeconds(S.session) > 0) ? S.session : S.lastSession;
+  $('#statTime').textContent = fmtTime(sessionSeconds(sess));
+  $('#statDist').textContent = fmtDist(sess ? sess.distM : 0);
+  $('#statDistUnit').textContent = settings.unit === 'mph' ? 'Miles' : 'Kilometres';
+  $('#statCal').textContent = sess && sess.kcal != null ? Math.round(sess.kcal) : '—';
+  $('#slower').disabled = !isReady() || S.targetKmh <= S.minKmh + 1e-6;
+  $('#faster').disabled = !isReady() || S.targetKmh >= S.maxKmh - 1e-6;
+
+  // Presets
+  $('#presetUnit').textContent = unitLabel();
+  $('#presets').innerHTML = settings.presets.map(p => {
+    const k = fromDisp(p), out = k < S.minKmh - 0.01 || k > S.maxKmh + 0.01, on = Math.abs(toDisp(S.targetKmh) - p) < 0.05;
+    return `<button class="pill num${on ? ' on' : ''}" data-preset="${p}" ${out ? 'disabled' : ''}>${p.toFixed(1)}</button>`;
+  }).join('');
+
+  // Main button
+  const mb = $('#mainBtn');
+  mb.className = 'primary' + (S.running ? ' stop' : '');
+  mb.disabled = S.starting;
+  mb.querySelector('svg').innerHTML = S.running ? '<rect x="6" y="6" width="12" height="12" rx="2"/>' : '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>';
+  $('#mainLabel').textContent = S.running ? 'Stop' : S.starting ? 'Starting…' : 'Start';
+  $('#floatStop').hidden = !(S.running && currentTab !== 'remote');
+
+  // Incline
+  const ic = inclineCopy();
+  $('#incBadge').textContent = ic.badge; $('#incBadge').className = 'badge ' + ic.tone;
+  $('#incControls').hidden = S.inc.mode !== 'ftms'; $('#incUnavailable').hidden = S.inc.mode === 'ftms';
+  $('#incText').textContent = ic.text;
+  $('#incLevels').innerHTML = INC_LEVELS.map(t => `<button class="pill num${S.inc.target === t ? ' on' : ''}" data-inc="${t}">${pct(t)}<small>%</small></button>`).join('');
+  $('#labBadge').textContent = ic.badge; $('#labBadge').className = 'badge ' + ic.tone;
+  $('#labText').textContent = ic.text || 'Connect to check incline support.';
+  $('#labTest').textContent = S.inc.mode === 'rejected' ? 'Run test again' : 'Run test';
+  $('#setIncline').textContent = ic.badge === 'Checking' ? (S.inc.lastCode != null && S.inc.lastCode !== 1 ? 'Not available' : 'Not tested') : ic.badge;
+
+  // Settings
+  $$('.seg[data-set]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(settings[seg.dataset.set]) === b.dataset.v)));
+  $$('[data-toggle]').forEach(b => { b.classList.toggle('on', !!settings[b.dataset.toggle]); b.setAttribute('aria-pressed', !!settings[b.dataset.toggle]); });
+  $('#setDevice').textContent = S.device && S.device.name ? S.device.name : 'None';
+  $('#disconnectBtn').hidden = !isReady();
+  $('#presetEditUnit').textContent = 'In ' + unitLabel();
+  $('#vendorBadge').textContent = vendorOn ? 'Listening' : 'Off'; $('#vendorBadge').className = 'badge' + (vendorOn ? ' ok' : '');
+  $('#vendorStart').disabled = vendorOn || !isReady();
+}
+function renderPresetEditor() {
+  $('#presetEdit').innerHTML = settings.presets.map((p, i) => `<input class="num" inputmode="decimal" data-pi="${i}" value="${p.toFixed(1)}" aria-label="Quick speed ${i + 1}">`).join('');
+}
+function diagText() {
+  const f = S.feature;
+  return [
+    ['Bluetooth in browser', navigator.bluetooth ? 'yes' : 'no'], ['Bluetooth available', S.availability], ['State', S.conn + (S.connMsg ? ' — ' + S.connMsg : '')],
+    ['Device', S.device ? (S.device.name || 'unnamed') + (S.device.id ? ' · ' + S.device.id : '') : 'none'], ['Picker way', (S.pickerMode + 1) + ' of ' + PICKER_MODES.length + ' (' + PICKER_MODES[S.pickerMode].name + ')'],
+    ['Last setup step', S.stage], ['Features', f ? 'machine 0x' + f.machine.toString(16) + ', target 0x' + f.target.toString(16) : '—'], ['Speed range', S.speedRangeText],
+    ['Belt speed', S.reportedKmh == null ? '—' : r1(toDisp(S.reportedKmh)) + ' ' + unitLabel()], ['Incline', S.inc.mode + (S.inc.lastCode != null ? ' (last reply ' + S.inc.lastCode + ')' : '')],
+    ['Last data', S.lastDataAt ? new Date(S.lastDataAt).toLocaleTimeString() : 'none'], ['Last command', S.lastCp], ['Last error', S.lastError], ['App', 'build 8'], ['Browser', navigator.userAgent]
+  ];
+}
+function renderDiag() {
+  $('#diagKv').innerHTML = diagText().map(([k, v]) => `<dt>${k}</dt><dd>${String(v).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')}</dd>`).join('');
+  $('#log').textContent = logs.length ? logs.join('\n') : 'No events yet.';
+}
+
+/* ---------- Navigation ---------- */
+let currentTab = 'remote';
+function showTab(t) {
+  currentTab = t;
+  ['remote', 'history', 'settings'].forEach(x => { $('#view-' + x).hidden = x !== t; });
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $('#pageTitle').textContent = {remote: 'Remote', history: 'History', settings: 'Settings'}[t];
+  if (t === 'history') renderHistory();
+  if (t === 'settings') renderPresetEditor();
+  window.scrollTo(0, 0); render();
+}
+function openSheet(id) { if (id === 'diag') renderDiag(); $('#sheet-' + id).classList.add('open'); }
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (_) { prompt('Copy this text:', t); } }
+
+/* ---------- Events ---------- */
+$$('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$('#connectBtn').onclick = connect;
+$('#slower').onclick = () => setTarget(S.targetKmh - fromDisp(settings.step));
+$('#faster').onclick = () => setTarget(S.targetKmh + fromDisp(settings.step));
+$('#presets').onclick = e => { const b = e.target.closest('[data-preset]'); if (b && !b.disabled) setTarget(fromDisp(Number(b.dataset.preset)), true); };
+$('#incLevels').onclick = e => { const b = e.target.closest('[data-inc]'); if (b) setIncline(Number(b.dataset.inc)); };
+$('#mainBtn').onclick = () => S.running ? stop() : start();
+$('#floatStop').onclick = stop;
+$('#lostDismiss').onclick = () => { $('#lostBanner').hidden = true; };
+$('#incLabLink').onclick = () => openSheet('incline');
+$('#openIncline').onclick = () => openSheet('incline');
+$('#openDiag').onclick = () => openSheet('diag');
+$$('[data-close]').forEach(b => b.onclick = () => b.closest('.sheet').classList.remove('open'));
+$('#labTest').onclick = testIncline;
+$('#diagCopy').onclick = () => copyText(diagText().map(([k, v]) => k + ': ' + v).join('\n') + '\n\n' + logs.slice().reverse().join('\n'));
+$('#diagClear').onclick = () => { logs = []; renderDiag(); };
+$('#vendorStart').onclick = startVendor;
+$('#vendorCopy').onclick = () => copyText(vlogs.slice().reverse().join('\n') || 'empty');
+$('#disconnectBtn').onclick = async () => { if (!S.running || await dialog({title: 'Disconnect?', body: 'The belt is moving. Disconnecting won’t stop it.', ok: 'Disconnect', tone: 'bad'})) disconnect(); };
+$$('.seg[data-set]').forEach(seg => seg.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const key = seg.dataset.set;
+  let v = b.dataset.v; if (key === 'step') v = Number(v);
+  if (key === 'unit' && v !== settings.unit) {
+    settings.presets = settings.presets.map(p => r1(v === 'kmh' ? p * KM_PER_MI : p / KM_PER_MI));
+    if (S.speedRangeText !== '—') S.speedRangeText = r1(v === 'kmh' ? S.minKmh : S.minKmh / KM_PER_MI) + '–' + r1(v === 'kmh' ? S.maxKmh : S.maxKmh / KM_PER_MI) + ' ' + (v === 'kmh' ? 'km/h' : 'mph');
+  }
+  settings[key] = v; saveSettings(); applyTheme(); renderPresetEditor(); renderHistory(); render();
+});
+$$('[data-toggle]').forEach(b => b.onclick = () => { const k = b.dataset.toggle; settings[k] = !settings[k]; saveSettings(); if (k === 'keepAwake') settings[k] && isReady() ? keepAwake() : releaseWake(); render(); });
+$('#presetEdit').onchange = e => {
+  const i = Number(e.target.dataset.pi), v = parseFloat(String(e.target.value).replace(',', '.'));
+  if (!(v > 0 && v < 20)) { e.target.value = settings.presets[i].toFixed(1); toast('Enter a speed such as 2.5'); return; }
+  settings.presets[i] = r1(v); saveSettings(); e.target.value = settings.presets[i].toFixed(1); render();
+};
+$('#presetReset').onclick = () => { settings.presets = DEFAULT_PRESETS_MPH.map(p => settings.unit === 'mph' ? p : r1(p * KM_PER_MI)); saveSettings(); renderPresetEditor(); render(); };
+$('#histClear').onclick = async () => { if (await dialog({title: 'Clear history?', body: 'This removes all saved workouts on this phone.', ok: 'Clear', tone: 'bad'})) { localStorage.removeItem('w2_sessions'); renderHistory(); } };
+$('#forgetBtn').onclick = async () => { if (await dialog({title: 'Forget treadmill?', body: 'Clears the saved connection method and incline test result.', ok: 'Forget'})) { ['w2_picker_mode', 'w2_incline_ok', 'w2_incline_result'].forEach(k => localStorage.removeItem(k)); S.pickerMode = 0; S.inc.lastCode = null; if (S.inc.mode !== 'unknown') S.inc.mode = 'untested'; render(); toast('Forgotten'); } };
+$('#resetBtn').onclick = async () => { if (await dialog({title: 'Reset all settings?', body: 'Units, appearance and quick speeds go back to defaults. Workout history is kept.', ok: 'Reset', tone: 'bad'})) { settings = Object.assign({}, DEFAULTS, {presets: DEFAULT_PRESETS_MPH.slice()}); saveSettings(); applyTheme(); renderPresetEditor(); render(); toast('Settings reset'); } };
+
+/* ---------- Boot ---------- */
+applyTheme(); renderHistory(); render();
+setInterval(() => { if (S.running) render(); }, 1000);
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(() => {}));
+</script>
+</body>
+</html>
