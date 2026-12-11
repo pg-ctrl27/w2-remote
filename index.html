@@ -77,8 +77,8 @@ button:disabled{opacity:.38;cursor:default}
 .speedval .unit{font-size:13px;font-weight:700;color:var(--muted);margin-top:8px;letter-spacing:1.2px;text-transform:uppercase}
 .target{text-align:center;font-size:14px;color:var(--muted);min-height:20px;margin-top:10px}
 .target b{color:var(--accent);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.stat{text-align:center}.stat b{display:block;font-size:21px;font-weight:700}.stat span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.stat{text-align:center;min-width:0}.stat b{display:block;font-size:19px;font-weight:700;white-space:nowrap}.stat span{font-size:12px;color:var(--muted)}.stat i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:5px;padding:1px 4px;margin-left:3px;vertical-align:1px}
 .stat+.stat{border-left:1px solid var(--line)}
 
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
@@ -90,6 +90,10 @@ button:disabled{opacity:.38;cursor:default}
 .primary{width:100%;height:66px;border-radius:22px;font-size:19px;font-weight:750;color:#fff;background:var(--go);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(20,164,77,.28);transition:transform .08s}
 .primary:active:not(:disabled){transform:scale(.985)}
 .primary.stop{background:var(--stop);box-shadow:0 8px 22px rgba(229,48,79,.28)}
+.primary.pause{background:var(--ink);color:var(--bg);box-shadow:0 8px 22px rgba(14,21,37,.18)}
+.controls2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.floatbar{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:528px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.floatbar .primary{height:56px;font-size:17px}
 .primary.blue{background:var(--accent);box-shadow:0 8px 22px rgba(45,107,255,.25)}
 .primary svg{width:22px;height:22px}
 .secondary{width:100%;height:50px;border-radius:15px;background:var(--surface-2);border:1px solid var(--line);font-weight:650;font-size:15px}
@@ -119,6 +123,7 @@ button:disabled{opacity:.38;cursor:default}
 [data-theme=dark] .switch{background:#3A4050}
 .presetedit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 16px}
 .presetedit input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:center;font-size:17px;font-weight:650}
+.bodyin{width:74px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);text-align:center;font-size:16px;font-weight:650}
 .foot{text-align:center;font-size:12px;color:var(--muted);margin:26px 10px 6px;line-height:1.6}
 
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -134,7 +139,6 @@ button:disabled{opacity:.38;cursor:default}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650;color:var(--muted);padding:6px 0}
 .tab svg{width:25px;height:25px}
 .tab.on{color:var(--accent)}
-.floatstop{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:528px;margin:0 auto}
 
 /* Sheets, dialogs, toast */
 .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
@@ -209,7 +213,8 @@ button:disabled{opacity:.38;cursor:default}
         <div class="stats">
           <div class="stat"><b class="num" id="statTime">0:00</b><span>Time</span></div>
           <div class="stat"><b class="num" id="statDist">0.00</b><span id="statDistUnit">Miles</span></div>
-          <div class="stat"><b class="num" id="statCal">—</b><span>Calories</span></div>
+          <div class="stat"><b class="num" id="statSteps">0</b><span>Steps<i>est.</i></span></div>
+          <div class="stat"><b class="num" id="statCal">0</b><span id="statCalLabel">Calories</span></div>
         </div>
       </section>
 
@@ -230,8 +235,12 @@ button:disabled{opacity:.38;cursor:default}
         </div>
       </section>
 
-      <button class="primary" id="mainBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span id="mainLabel">Start</span></button>
-      <p class="hint">Start always counts down from 3. Stop is sent immediately. Keep the treadmill's safety key attached — this app doesn't replace it.</p>
+      <button class="primary" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span id="startLabel">Start</span></button>
+      <div class="controls2" id="activeCtl" hidden>
+        <button class="primary pause" id="pauseBtn"><svg viewBox="0 0 24 24" fill="currentColor" id="pauseIcon"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="pauseLabel">Pause</span></button>
+        <button class="primary stop" id="stopBtn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Stop</span></button>
+      </div>
+      <p class="hint" id="ctlHint">Start and Resume count down from 3. Pause keeps your workout; Stop ends and saves it. Keep the treadmill's safety key attached — this app doesn't replace it.</p>
     </div>
   </main>
 
@@ -260,6 +269,12 @@ button:disabled{opacity:.38;cursor:default}
       <div class="presetedit" id="presetEdit"></div>
     </div>
 
+    <div class="group-title">You</div>
+    <div class="list">
+      <div class="item"><span class="k">Height<span class="sub">Used to estimate steps</span></span><span class="v"><input class="bodyin num" id="heightIn" inputmode="decimal" aria-label="Height"> <span id="heightUnit">in</span></span></div>
+      <div class="item"><span class="k">Weight<span class="sub">Used to estimate calories if the treadmill doesn't report them</span></span><span class="v"><input class="bodyin num" id="weightIn" inputmode="decimal" aria-label="Weight"> <span id="weightUnit">lb</span></span></div>
+    </div>
+
     <div class="group-title">Treadmill</div>
     <div class="list">
       <div class="item"><span class="k">Device</span><span class="v" id="setDevice">None</span></div>
@@ -274,11 +289,11 @@ button:disabled{opacity:.38;cursor:default}
       <button class="item" id="forgetBtn"><span class="k">Forget treadmill<span class="sub">Clears saved connection method and incline result</span></span></button>
       <button class="item" id="resetBtn"><span class="k" style="color:var(--stop)">Reset all settings</span></button>
     </div>
-    <p class="foot">W2 Remote · Version 2.0 (build 8)<br>Independent app, not affiliated with YESOUL.<br>Always keep the treadmill's safety key attached.</p>
+    <p class="foot">W2 Remote · Version 2.1 (build 9)<br>Independent app, not affiliated with YESOUL.<br>Always keep the treadmill's safety key attached.</p>
   </main>
 </div>
 
-<button class="primary stop floatstop" id="floatStop" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop belt</button>
+<div class="floatbar" id="floatBar" hidden><button class="primary pause" id="floatPause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>Pause</button><button class="primary stop" id="floatStop"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button></div>
 
 <nav class="tabbar"><div class="in">
   <button class="tab on" data-tab="remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg>Remote</button>
@@ -350,7 +365,7 @@ const PICKER_MODES = [
 ];
 
 /* ---------- Settings ---------- */
-const DEFAULTS = {unit: 'mph', theme: 'system', step: 0.1, presets: DEFAULT_PRESETS_MPH.slice(), keepAwake: true, autoReconnect: true};
+const DEFAULTS = {unit: 'mph', theme: 'system', step: 0.1, heightCm: 170, weightKg: 70, presets: DEFAULT_PRESETS_MPH.slice(), keepAwake: true, autoReconnect: true};
 let settings = load('w2_settings', {});
 settings = Object.assign({}, DEFAULTS, settings);
 function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } }
@@ -360,7 +375,7 @@ function saveSettings() { save('w2_settings', settings); }
 /* ---------- State ---------- */
 const S = {
   conn: 'idle', connMsg: '', device: null, server: null, cp: null, cpReady: false, userDisconnect: false, reconnecting: false,
-  running: false, starting: false, graceUntil: 0, reportedKmh: null, targetKmh: 1.0 * KM_PER_MI, minKmh: 0.5, maxKmh: 6.1, zeroCount: 0,
+  phase: 'stopped', running: false, starting: false, graceUntil: 0, holdUntil: 0, base: {}, pauseUnsupported: false, lastPacket: '—', reportedKmh: null, targetKmh: 1.0 * KM_PER_MI, minKmh: 0.5, maxKmh: 6.1, zeroCount: 0,
   session: null, lastSession: null, lastDataAt: 0, lastCp: '—', lastError: '—', availability: '—', stage: '—',
   feature: null, speedRangeText: '—', pickerMode: Math.min(Number(localStorage.getItem('w2_picker_mode') || 0), PICKER_MODES.length - 1),
   inc: {mode: 'unknown', target: null, lastCode: load('w2_incline_result', {}).code ?? null}
@@ -385,6 +400,7 @@ function rawErr(e) { let d = 'type=' + typeof e; try { d += ', json=' + JSON.str
 function reason(r) { return r == null ? 'no reply from the treadmill' : (RESULT[r] || 'code ' + r); }
 function log(s) { logs.unshift(new Date().toLocaleTimeString() + '  ' + s); logs = logs.slice(0, 200); if ($('#sheet-diag').classList.contains('open')) renderDiag(); }
 function fmtTime(sec) { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function distUnit() { return settings.unit === 'mph' ? 'mi' : 'km'; }
 function fmtDist(m) { return settings.unit === 'mph' ? (m / 1609.344).toFixed(2) : (m / 1000).toFixed(2); }
 
 let toastTimer;
@@ -531,16 +547,16 @@ function disconnect() {
   onDisconnected();
 }
 async function onDisconnected() {
-  const wasRunning = S.running;
+  const wasMoving = S.running;
   S.cpReady = false; S.cp = null; S.server = null; vendorOn = false;
   Object.keys(waiters).forEach(k => waiters[k](null));
   releaseWake();
-  if (S.running) setRunning(false);
+  if (S.session) endWorkout(false);
   if (S.reconnecting) return; // a reconnect loop is already handling this
   if (S.userDisconnect && S.conn === 'idle') return;
   log('Disconnected' + (S.userDisconnect ? ' (by you)' : ''));
   if (S.userDisconnect) { setConn('idle'); return; }
-  if (wasRunning) $('#lostBanner').hidden = false;
+  if (wasMoving) $('#lostBanner').hidden = false;
   if (settings.autoReconnect && S.device && !S.reconnecting) {
     S.reconnecting = true;
     for (const wait of [1000, 3000, 6000]) {
@@ -553,41 +569,93 @@ async function onDisconnected() {
   setConn('error', 'The treadmill disconnected. Tap Connect to reconnect.');
 }
 
+/* ---------- Workout ---------- */
+// phase: 'stopped' (no workout), 'running' (belt commanded on), 'paused' (belt stopped, workout kept).
+function newSession() { return {distM: 0, devSec: 0, hasDevSec: false, kcalDev: 0, kcalDevSeen: false, kcalEst: 0, moveAcc: 0, moveSince: 0, lastTick: 0, last: {}}; }
+// Treadmill counters may reset when the belt stops, so totals add up the increases.
+function addCounter(sess, key, value, counting) {
+  const last = sess.last[key]; sess.last[key] = value;
+  if (!counting || last == null) return 0;
+  const d = value - last; return d >= 0 ? d : value;
+}
+function movingSeconds(s) { return s.moveAcc + (s.moveSince ? (Date.now() - s.moveSince) / 1000 : 0); }
+function sessionSeconds(s) { if (!s) return 0; return s.hasDevSec ? s.devSec : movingSeconds(s); }
+function stepLengthM() { return settings.heightCm * 0.413 / 100; } // same estimate QZ uses
+function sessionSteps(s) { return s ? Math.round(s.distM / stepLengthM()) : 0; }
+function sessionKcal(s) { if (!s) return {v: null, est: false}; return s.kcalDevSeen ? {v: s.kcalDev, est: false} : {v: s.kcalEst, est: true}; }
+function setPhase(p) {
+  if (p === S.phase) return;
+  const sess = S.session;
+  if (sess && S.phase === 'running' && sess.moveSince) { sess.moveAcc += (Date.now() - sess.moveSince) / 1000; sess.moveSince = 0; }
+  if (p !== 'stopped' && !S.session) S.session = newSession();
+  S.phase = p; S.running = p === 'running'; S.zeroCount = 0;
+  log('Workout ' + p);
+  render();
+}
+function endWorkout(showSummary) {
+  const s = S.session; setPhase('stopped'); S.session = null;
+  if (!s) return;
+  const saved = saveSession(s); S.lastSession = s; render();
+  if (showSummary && saved) {
+    const k = sessionKcal(s);
+    dialog({title: 'Workout saved', body: fmtTime(sessionSeconds(s)) + '  ·  ' + fmtDist(s.distM) + ' ' + distUnit() + '\n' + sessionSteps(s).toLocaleString() + ' steps (est.)  ·  ' + Math.round(k.v || 0) + ' kcal' + (k.est ? ' (est.)' : ''), cancel: null});
+  }
+}
+
 /* ---------- Treadmill data ---------- */
 function onData(e) {
   const v = e.target.value; if (v.byteLength < 4) return;
-  S.lastDataAt = Date.now();
+  const now = Date.now(); S.lastDataAt = now;
   const flags = v.getUint16(0, true), has = b => (flags & (1 << b)) !== 0; let o = 2;
-  const sess = S.session || (S.session = newSession());
+  const sess = S.session, counting = S.phase !== 'stopped';
+  let distM = null, kcal = null, sec = null;
   if (!has(0)) { S.reportedKmh = v.getUint16(o, true) * SPEED_RES; o += 2; }
   if (has(1)) o += 2;
-  if (has(2) && o + 3 <= v.byteLength) { sess.distM = v.getUint8(o) | v.getUint8(o + 1) << 8 | v.getUint8(o + 2) << 16; o += 3; }
-  if (has(3) && o + 4 <= v.byteLength) { o += 4; }
+  if (has(2) && o + 3 <= v.byteLength) { distM = v.getUint8(o) | v.getUint8(o + 1) << 8 | v.getUint8(o + 2) << 16; o += 3; }
+  if (has(3) && o + 4 <= v.byteLength) o += 4;
   if (has(4)) o += 4; if (has(5)) o += 1; if (has(6)) o += 1;
-  if (has(7) && o + 5 <= v.byteLength) { sess.kcal = v.getUint16(o, true); o += 5; }
+  if (has(7) && o + 5 <= v.byteLength) { kcal = v.getUint16(o, true); o += 5; }
   if (has(8)) o += 1; if (has(9)) o += 1;
-  if (has(10) && o + 2 <= v.byteLength) { sess.devElapsed = v.getUint16(o, true); o += 2; }
-  // Infer running from reported belt speed.
-  if (S.reportedKmh > 0.05) { S.zeroCount = 0; if (!S.running && !S.starting) setRunning(true); }
-  else if (S.running && !S.starting && Date.now() > S.graceUntil && ++S.zeroCount >= 3) setRunning(false);
+  if (has(10) && o + 2 <= v.byteLength) { sec = v.getUint16(o, true); o += 2; }
+  S.lastPacket = hex(v) + ' (flags 0x' + flags.toString(16) + (v.byteLength > o ? ', ' + (v.byteLength - o) + ' unread bytes' : '') + ')';
+
+  // Running/paused inference from the belt itself (ignored briefly after our own commands).
+  const moving = S.reportedKmh > 0.05;
+  if (now > S.holdUntil && !S.starting) {
+    if (moving && S.phase !== 'running') setPhase('running');
+    else if (!moving && S.phase === 'running' && now > S.graceUntil && ++S.zeroCount >= 3) { setPhase('paused'); toast('The belt stopped. Your workout is paused.'); }
+    if (moving) S.zeroCount = 0;
+  }
+
+  const s = S.session;
+  if (s) {
+    if (distM != null) s.distM += addCounter(s, 'dist', distM, counting);
+    if (kcal != null) { const d = addCounter(s, 'kcal', kcal, counting); s.kcalDev += d; if (d > 0) s.kcalDevSeen = true; }
+    if (sec != null) { const d = addCounter(s, 'sec', sec, S.phase === 'running' && moving); if (d > 0 && d < 30) { s.devSec += d; s.hasDevSec = true; } }
+    // Local timer counts only while the belt is actually moving.
+    if (S.phase === 'running' && moving && !s.moveSince) s.moveSince = now;
+    if ((!moving || S.phase !== 'running') && s.moveSince) { s.moveAcc += (now - s.moveSince) / 1000; s.moveSince = 0; }
+    // Calorie estimate (ACSM walking equation) for when the treadmill doesn't report calories.
+    if (s.lastTick && moving && S.phase === 'running') {
+      const dt = Math.min(5, (now - s.lastTick) / 1000), mPerMin = S.reportedKmh * 1000 / 60;
+      s.kcalEst += (3.5 + 0.1 * mPerMin) * settings.weightKg / 1000 * 5 / 60 * dt;
+    }
+    s.lastTick = now;
+  } else {
+    // Keep baselines so a new workout doesn't count earlier totals.
+    if (distM != null) S.base.dist = distM; if (kcal != null) S.base.kcal = kcal; if (sec != null) S.base.sec = sec;
+  }
   render();
 }
 function onStatus(e) {
-  const op = e.target.value.getUint8(0); log('Machine status 0x' + op.toString(16));
-  if (op === 0x04) setRunning(true);
-  if (op === 0x02 || op === 0x03) setRunning(false);
-}
-function newSession() { return {startedAt: 0, elapsed: 0, devElapsed: null, distM: 0, kcal: null}; }
-function sessionSeconds(s) { if (!s) return 0; if (s.devElapsed != null) return s.devElapsed; return s.elapsed + (s.startedAt ? (Date.now() - s.startedAt) / 1000 : 0); }
-function setRunning(on) {
-  if (on === S.running) return;
-  S.running = on;
-  if (on) { if (!S.session) S.session = newSession(); S.session.startedAt = Date.now(); S.zeroCount = 0; }
-  else if (S.session) { S.session.elapsed += S.session.startedAt ? (Date.now() - S.session.startedAt) / 1000 : 0; S.session.startedAt = 0; saveSession(S.session); S.lastSession = S.session; S.session = null; }
-  render();
+  const v = e.target.value, op = v.getUint8(0), p = v.byteLength > 1 ? v.getUint8(1) : null;
+  log('Machine status 0x' + op.toString(16) + (p != null ? ' ' + p : ''));
+  if (Date.now() < S.holdUntil) return;
+  if (op === 0x04) setPhase('running');
+  if ((op === 0x02 || op === 0x03) && S.phase === 'running') setPhase('paused');
 }
 
-/* ---------- Speed, start, stop ---------- */
+/* ---------- Speed, start, pause, stop ---------- */
 function clampKmh(k) { return Math.max(S.minKmh, Math.min(S.maxKmh, k)); }
 let speedTimer = null;
 function setTarget(kmh, sendNow) {
@@ -602,33 +670,56 @@ async function sendSpeed() {
   try { const r = await command([0x02, n & 255, n >> 8 & 255], 'Set speed ' + r1(toDisp(S.targetKmh)) + ' ' + unitLabel()); if (r !== 1 && r != null) toast('Speed not accepted: ' + reason(r)); }
   catch (e) { toast('Couldn’t send speed: ' + errText(e)); }
 }
+// Start a new workout, or resume a paused one.
 async function start() {
   if (!isReady() || S.running || S.starting) return;
+  const resuming = S.phase === 'paused';
   S.starting = true; render();
-  const go = await countdown(3, 'Starting', 'Belt starts at ' + r1(toDisp(S.targetKmh)).toFixed(1) + ' ' + unitLabel() + '. Stand on the side rails.');
+  const go = await countdown(3, resuming ? 'Resuming' : 'Starting', 'Belt ' + (resuming ? 'resumes' : 'starts') + ' at ' + r1(toDisp(S.targetKmh)).toFixed(1) + ' ' + unitLabel() + '. Stand on the side rails.');
   if (!go) { S.starting = false; render(); return; }
   try {
     await command([0x00], 'Request control');
-    const r = await command([0x07], 'Start');
-    if (r != null && r !== 1) { toast('Treadmill didn’t start: ' + reason(r)); return; }
+    const r = await command([0x07], resuming ? 'Resume' : 'Start');
+    if (r != null && r !== 1) { toast('Treadmill didn’t ' + (resuming ? 'resume' : 'start') + ': ' + reason(r)); return; }
+    if (!resuming && !S.session) { S.session = newSession(); Object.assign(S.session.last, S.base); }
     S.graceUntil = Date.now() + 10000; // the W2 runs its own start countdown at 0 speed
-    setRunning(true);
+    setPhase('running');
     await sleep(1000);
     await sendSpeed();
   } catch (e) { toast('Couldn’t start: ' + errText(e)); }
   finally { S.starting = false; render(); }
 }
-// Stop bypasses the queue so it is never stuck behind another command.
-async function stop() {
-  clearTimeout(speedTimer);
-  if (!S.cp || !S.cpReady) { toast('Not connected. Use the treadmill’s safety key.'); return; }
-  const reply = waitReply(0x08); log('→ 08 01  Stop');
-  let sent = false;
-  for (let i = 0; i < 6 && !sent; i++) { try { await S.cp.writeValue(new Uint8Array([0x08, 0x01])); sent = true; } catch (e) { S.lastError = 'Stop: ' + errText(e); await sleep(150); } }
-  if (!sent) { toast('Stop couldn’t be sent. Use the treadmill’s safety key.', 6000); return; }
-  setRunning(false);
-  const r = await reply; S.lastCp = 'Stop → ' + reason(r);
+// Pause and stop bypass the command queue so they are never stuck behind another command.
+async function urgentWrite(bytes, label) {
+  if (!S.cp || !S.cpReady) return {sent: false};
+  const reply = waitReply(0x08, 2000); log('→ ' + hex(bytes) + '  ' + label);
+  for (let i = 0; i < 6; i++) {
+    try { await S.cp.writeValue(new Uint8Array(bytes)); const r = await reply; S.lastCp = label + ' → ' + reason(r); return {sent: true, r}; }
+    catch (e) { S.lastError = label + ': ' + errText(e); await sleep(150); }
+  }
+  delete waiters[0x08]; return {sent: false};
+}
+async function pause() {
+  if (S.phase !== 'running') return;
+  clearTimeout(speedTimer); S.holdUntil = Date.now() + 6000;
+  if (!S.pauseUnsupported) {
+    const {sent, r} = await urgentWrite([0x08, 0x02], 'Pause');
+    if (sent && r === 1) { setPhase('paused'); return; }
+    if (sent) { S.pauseUnsupported = true; log('Pause reply: ' + reason(r) + '; stopping the belt instead'); }
+  }
+  const {sent, r} = await urgentWrite([0x08, 0x01], 'Stop (for pause)');
+  if (!sent) { toast('Pause couldn’t be sent. Use the treadmill’s safety key.', 6000); return; }
+  setPhase('paused');
   if (r != null && r !== 1) toast('Stop not confirmed (' + reason(r) + '). Use the safety key if the belt is moving.', 6000);
+  else toast('Paused. The belt is stopped and your workout is kept.');
+}
+async function stop() {
+  clearTimeout(speedTimer); S.holdUntil = Date.now() + 6000;
+  if (!S.cp || !S.cpReady) { toast('Not connected. Use the treadmill’s safety key.'); return; }
+  const {sent, r} = await urgentWrite([0x08, 0x01], 'Stop');
+  if (!sent) { toast('Stop couldn’t be sent. Use the treadmill’s safety key.', 6000); return; }
+  if (r != null && r !== 1) toast('Stop not confirmed (' + reason(r) + '). Use the safety key if the belt is moving.', 6000);
+  endWorkout(true);
 }
 
 /* ---------- Incline ---------- */
@@ -690,9 +781,10 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- History ---------- */
 function saveSession(s) {
-  const sec = sessionSeconds(s); if (sec < 30 && s.distM < 20) return;
-  const arr = load('w2_sessions', []); arr.unshift({date: new Date().toISOString(), seconds: Math.round(sec), distM: s.distM, kcal: s.kcal});
-  save('w2_sessions', arr.slice(0, 100)); renderHistory();
+  const sec = sessionSeconds(s); if (sec < 30 && s.distM < 20) return false;
+  const k = sessionKcal(s);
+  const arr = load('w2_sessions', []); arr.unshift({date: new Date().toISOString(), seconds: Math.round(sec), distM: s.distM, steps: sessionSteps(s), kcal: k.v == null ? null : Math.round(k.v), kcalEst: k.est});
+  save('w2_sessions', arr.slice(0, 100)); renderHistory(); return true;
 }
 function renderHistory() {
   const a = load('w2_sessions', []).map(x => x.distM == null && x.distance != null ? Object.assign({}, x, {distM: x.distance * 1609.344, kcal: x.calories}) : x);
@@ -700,7 +792,7 @@ function renderHistory() {
   $('#histSummary').innerHTML = `<div><span>Workouts</span><b class="num">${a.length}</b></div><div><span>Total time</span><b class="num">${fmtTime(tot.s)}</b></div><div><span>${settings.unit === 'mph' ? 'Miles' : 'Kilometres'}</span><b class="num">${fmtDist(tot.d)}</b></div>`;
   $('#histList').innerHTML = a.length ? a.map(x => {
     const d = new Date(x.date);
-    return `<div class="item"><span class="k">${d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'})}<span class="sub">${d.toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'})}</span></span><span class="v num">${fmtTime(x.seconds)} · ${fmtDist(x.distM || 0)} ${settings.unit === 'mph' ? 'mi' : 'km'}${x.kcal != null ? ' · ' + Math.round(x.kcal) + ' kcal' : ''}</span></div>`;
+    return `<div class="item"><span class="k">${d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'})}<span class="sub">${d.toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'})}</span></span><span class="v num">${fmtTime(x.seconds)} · ${fmtDist(x.distM || 0)} ${distUnit()}<span class="sub">${x.steps != null ? x.steps.toLocaleString() + ' steps' : ''}${x.kcal != null ? (x.steps != null ? ' · ' : '') + Math.round(x.kcal) + ' kcal' : ''}</span></span></div>`;
   }).join('') : '<div class="empty">Your walks will appear here.</div>';
   $('#histClear').hidden = !a.length;
 }
@@ -733,13 +825,16 @@ function render() {
   $('#speedBig').textContent = toDisp(shown).toFixed(1);
   $('#speedUnit').textContent = unitLabel();
   const tgt = r1(toDisp(S.targetKmh)).toFixed(1);
-  $('#targetLine').innerHTML = S.starting ? 'Starting…' : S.running ? (Math.abs(toDisp(shown) - toDisp(S.targetKmh)) >= 0.1 ? 'Changing to <b>' + tgt + '</b>' : '&nbsp;') : 'Starts at <b>' + tgt + ' ' + unitLabel() + '</b>';
-  $('#runBadge').textContent = S.running ? 'Moving' : 'Stopped'; $('#runBadge').className = 'badge' + (S.running ? ' ok' : '');
-  const sess = S.session && (S.running || sessionSeconds(S.session) > 0) ? S.session : S.lastSession;
+  const ph = S.phase;
+  $('#targetLine').innerHTML = S.starting ? (ph === 'paused' ? 'Resuming…' : 'Starting…') : ph === 'running' ? (Math.abs(toDisp(shown) - toDisp(S.targetKmh)) >= 0.1 ? 'Changing to <b>' + tgt + '</b>' : '&nbsp;') : (ph === 'paused' ? 'Resumes at <b>' : 'Starts at <b>') + tgt + ' ' + unitLabel() + '</b>';
+  $('#runBadge').textContent = {running: 'Moving', paused: 'Paused', stopped: 'Stopped'}[ph]; $('#runBadge').className = 'badge' + (ph === 'running' ? ' ok' : ph === 'paused' ? ' warn' : '');
+  const sess = S.session || S.lastSession, kc = sessionKcal(sess);
   $('#statTime').textContent = fmtTime(sessionSeconds(sess));
   $('#statDist').textContent = fmtDist(sess ? sess.distM : 0);
-  $('#statDistUnit').textContent = settings.unit === 'mph' ? 'Miles' : 'Kilometres';
-  $('#statCal').textContent = sess && sess.kcal != null ? Math.round(sess.kcal) : '—';
+  $('#statDistUnit').textContent = settings.unit === 'mph' ? 'Miles' : 'Km';
+  $('#statSteps').textContent = sessionSteps(sess).toLocaleString();
+  $('#statCal').textContent = Math.round(kc.v || 0).toLocaleString();
+  $('#statCalLabel').innerHTML = 'Calories' + (kc.est ? '<i>est.</i>' : '');
   $('#slower').disabled = !isReady() || S.targetKmh <= S.minKmh + 1e-6;
   $('#faster').disabled = !isReady() || S.targetKmh >= S.maxKmh - 1e-6;
 
@@ -751,12 +846,13 @@ function render() {
   }).join('');
 
   // Main button
-  const mb = $('#mainBtn');
-  mb.className = 'primary' + (S.running ? ' stop' : '');
-  mb.disabled = S.starting;
-  mb.querySelector('svg').innerHTML = S.running ? '<rect x="6" y="6" width="12" height="12" rx="2"/>' : '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>';
-  $('#mainLabel').textContent = S.running ? 'Stop' : S.starting ? 'Starting…' : 'Start';
-  $('#floatStop').hidden = !(S.running && currentTab !== 'remote');
+  $('#startBtn').hidden = ph !== 'stopped'; $('#startBtn').disabled = S.starting;
+  $('#startLabel').textContent = S.starting ? 'Starting…' : 'Start';
+  $('#activeCtl').hidden = ph === 'stopped';
+  const pb = $('#pauseBtn'); pb.className = 'primary ' + (ph === 'paused' ? '' : 'pause'); pb.disabled = S.starting;
+  $('#pauseIcon').innerHTML = ph === 'paused' ? '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>' : '<rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/>';
+  $('#pauseLabel').textContent = ph === 'paused' ? (S.starting ? 'Resuming…' : 'Resume') : 'Pause';
+  $('#floatBar').hidden = !(ph === 'running' && currentTab !== 'remote');
 
   // Incline
   const ic = inclineCopy();
@@ -775,6 +871,10 @@ function render() {
   $('#setDevice').textContent = S.device && S.device.name ? S.device.name : 'None';
   $('#disconnectBtn').hidden = !isReady();
   $('#presetEditUnit').textContent = 'In ' + unitLabel();
+  const imp = settings.unit === 'mph';
+  $('#heightUnit').textContent = imp ? 'in' : 'cm'; $('#weightUnit').textContent = imp ? 'lb' : 'kg';
+  if (document.activeElement !== $('#heightIn')) $('#heightIn').value = imp ? Math.round(settings.heightCm / 2.54) : Math.round(settings.heightCm);
+  if (document.activeElement !== $('#weightIn')) $('#weightIn').value = imp ? Math.round(settings.weightKg / 0.45359237) : Math.round(settings.weightKg);
   $('#vendorBadge').textContent = vendorOn ? 'Listening' : 'Off'; $('#vendorBadge').className = 'badge' + (vendorOn ? ' ok' : '');
   $('#vendorStart').disabled = vendorOn || !isReady();
 }
@@ -788,7 +888,7 @@ function diagText() {
     ['Device', S.device ? (S.device.name || 'unnamed') + (S.device.id ? ' · ' + S.device.id : '') : 'none'], ['Picker way', (S.pickerMode + 1) + ' of ' + PICKER_MODES.length + ' (' + PICKER_MODES[S.pickerMode].name + ')'],
     ['Last setup step', S.stage], ['Features', f ? 'machine 0x' + f.machine.toString(16) + ', target 0x' + f.target.toString(16) : '—'], ['Speed range', S.speedRangeText],
     ['Belt speed', S.reportedKmh == null ? '—' : r1(toDisp(S.reportedKmh)) + ' ' + unitLabel()], ['Incline', S.inc.mode + (S.inc.lastCode != null ? ' (last reply ' + S.inc.lastCode + ')' : '')],
-    ['Last data', S.lastDataAt ? new Date(S.lastDataAt).toLocaleTimeString() : 'none'], ['Last command', S.lastCp], ['Last error', S.lastError], ['App', 'build 8'], ['Browser', navigator.userAgent]
+    ['Last data', S.lastDataAt ? new Date(S.lastDataAt).toLocaleTimeString() : 'none'], ['Last command', S.lastCp], ['Last error', S.lastError], ['Last data packet', S.lastPacket], ['Pause', S.pauseUnsupported ? 'not supported, stops belt instead' : 'standard'], ['App', 'build 9'], ['Browser', navigator.userAgent]
   ];
 }
 function renderDiag() {
@@ -817,8 +917,13 @@ $('#slower').onclick = () => setTarget(S.targetKmh - fromDisp(settings.step));
 $('#faster').onclick = () => setTarget(S.targetKmh + fromDisp(settings.step));
 $('#presets').onclick = e => { const b = e.target.closest('[data-preset]'); if (b && !b.disabled) setTarget(fromDisp(Number(b.dataset.preset)), true); };
 $('#incLevels').onclick = e => { const b = e.target.closest('[data-inc]'); if (b) setIncline(Number(b.dataset.inc)); };
-$('#mainBtn').onclick = () => S.running ? stop() : start();
+$('#startBtn').onclick = start;
+$('#pauseBtn').onclick = () => S.phase === 'paused' ? start() : pause();
+$('#stopBtn').onclick = stop;
+$('#floatPause').onclick = pause;
 $('#floatStop').onclick = stop;
+$('#heightIn').onchange = e => { const v = parseFloat(String(e.target.value).replace(',', '.')), cm = settings.unit === 'mph' ? v * 2.54 : v; if (cm >= 100 && cm <= 230) { settings.heightCm = cm; saveSettings(); } else toast('Enter a height between ' + (settings.unit === 'mph' ? '40 and 90 in' : '100 and 230 cm')); render(); };
+$('#weightIn').onchange = e => { const v = parseFloat(String(e.target.value).replace(',', '.')), kg = settings.unit === 'mph' ? v * 0.45359237 : v; if (kg >= 30 && kg <= 250) { settings.weightKg = kg; saveSettings(); } else toast('Enter a weight between ' + (settings.unit === 'mph' ? '66 and 550 lb' : '30 and 250 kg')); render(); };
 $('#lostDismiss').onclick = () => { $('#lostBanner').hidden = true; };
 $('#incLabLink').onclick = () => openSheet('incline');
 $('#openIncline').onclick = () => openSheet('incline');
@@ -852,7 +957,7 @@ $('#resetBtn').onclick = async () => { if (await dialog({title: 'Reset all setti
 
 /* ---------- Boot ---------- */
 applyTheme(); renderHistory(); render();
-setInterval(() => { if (S.running) render(); }, 1000);
+setInterval(() => { if (S.phase === 'running') render(); }, 1000);
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(() => {}));
 </script>
 </body>
