@@ -289,7 +289,7 @@ button:disabled{opacity:.38;cursor:default}
       <button class="item" id="forgetBtn"><span class="k">Forget treadmill<span class="sub">Clears saved connection method and incline result</span></span></button>
       <button class="item" id="resetBtn"><span class="k" style="color:var(--stop)">Reset all settings</span></button>
     </div>
-    <p class="foot">W2 Remote · Version 2.1 (build 9)<br>Independent app, not affiliated with YESOUL.<br>Always keep the treadmill's safety key attached.</p>
+    <p class="foot">W2 Remote · Version 2.1 (build 10)<br>Independent app, not affiliated with YESOUL.<br>Always keep the treadmill's safety key attached.</p>
   </main>
 </div>
 
@@ -629,16 +629,21 @@ function onData(e) {
 
   const s = S.session;
   if (s) {
-    if (distM != null) s.distM += addCounter(s, 'dist', distM, counting);
+    // iPhone suspends the page while you're in another app, so a single update can cover minutes.
+    // Every increase from the treadmill's own counters is kept, however large.
+    const dDist = distM != null ? addCounter(s, 'dist', distM, counting) : 0;
+    s.distM += dDist;
     if (kcal != null) { const d = addCounter(s, 'kcal', kcal, counting); s.kcalDev += d; if (d > 0) s.kcalDevSeen = true; }
-    if (sec != null) { const d = addCounter(s, 'sec', sec, S.phase === 'running' && moving); if (d > 0 && d < 30) { s.devSec += d; s.hasDevSec = true; } }
+    let dSec = null;
+    if (sec != null) { dSec = addCounter(s, 'sec', sec, counting); if (dSec > 0) { s.devSec += dSec; s.hasDevSec = true; } }
     // Local timer counts only while the belt is actually moving.
     if (S.phase === 'running' && moving && !s.moveSince) s.moveSince = now;
     if ((!moving || S.phase !== 'running') && s.moveSince) { s.moveAcc += (now - s.moveSince) / 1000; s.moveSince = 0; }
     // Calorie estimate (ACSM walking equation) for when the treadmill doesn't report calories.
-    if (s.lastTick && moving && S.phase === 'running') {
-      const dt = Math.min(5, (now - s.lastTick) / 1000), mPerMin = S.reportedKmh * 1000 / 60;
-      s.kcalEst += (3.5 + 0.1 * mPerMin) * settings.weightKg / 1000 * 5 / 60 * dt;
+    // Uses the treadmill's distance and time, so time spent outside the app counts too.
+    if (counting) {
+      const mins = (dSec != null ? dSec : (s.lastTick && S.phase === 'running' && moving ? (now - s.lastTick) / 1000 : 0)) / 60;
+      s.kcalEst += (3.5 * mins + 0.1 * dDist) * settings.weightKg / 1000 * 5;
     }
     s.lastTick = now;
   } else {
@@ -888,7 +893,7 @@ function diagText() {
     ['Device', S.device ? (S.device.name || 'unnamed') + (S.device.id ? ' · ' + S.device.id : '') : 'none'], ['Picker way', (S.pickerMode + 1) + ' of ' + PICKER_MODES.length + ' (' + PICKER_MODES[S.pickerMode].name + ')'],
     ['Last setup step', S.stage], ['Features', f ? 'machine 0x' + f.machine.toString(16) + ', target 0x' + f.target.toString(16) : '—'], ['Speed range', S.speedRangeText],
     ['Belt speed', S.reportedKmh == null ? '—' : r1(toDisp(S.reportedKmh)) + ' ' + unitLabel()], ['Incline', S.inc.mode + (S.inc.lastCode != null ? ' (last reply ' + S.inc.lastCode + ')' : '')],
-    ['Last data', S.lastDataAt ? new Date(S.lastDataAt).toLocaleTimeString() : 'none'], ['Last command', S.lastCp], ['Last error', S.lastError], ['Last data packet', S.lastPacket], ['Pause', S.pauseUnsupported ? 'not supported, stops belt instead' : 'standard'], ['App', 'build 9'], ['Browser', navigator.userAgent]
+    ['Last data', S.lastDataAt ? new Date(S.lastDataAt).toLocaleTimeString() : 'none'], ['Last command', S.lastCp], ['Last error', S.lastError], ['Last data packet', S.lastPacket], ['Pause', S.pauseUnsupported ? 'not supported, stops belt instead' : 'standard'], ['App', 'build 10'], ['Browser', navigator.userAgent]
   ];
 }
 function renderDiag() {
